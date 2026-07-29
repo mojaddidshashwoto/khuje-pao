@@ -1,0 +1,2674 @@
+<!-- 
+Open this file directly in any browser. All data is saved in your browser's localStorage.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khuje Pao - Lost & Found Dhaka</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            found: '#10B981', // emerald-500
+            lost: '#EF4444', // red-500
+            reward: '#F59E0B', // amber-500
+            dhaka: {
+              primary: '#059669', // emerald-600
+              secondary: '#10B981',
+              accent: '#34D399',
+            }
+          },
+          fontFamily: {
+            sans: ['Outfit', 'Inter', 'sans-serif'],
+          },
+          animation: {
+            'bounce-slow': 'bounce 3s infinite',
+            'pulse-subtle': 'pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Styling to make scrollbars hidden or modern */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .gradient-hero {
+      background: linear-gradient(135deg, #059669 0%, #10B981 50%, #064E3B 100%);
+    }
+    .btn-bounce:active {
+      transform: scale(0.95);
+    }
+    .btn-bounce {
+      transition: transform 0.15s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 min-h-screen flex items-center justify-center font-sans antialiased selection:bg-emerald-200">
+
+  <!-- Main Mobile Shell -->
+  <div class="w-full max-w-[430px] h-[920px] max-h-screen bg-gradient-to-tr from-emerald-50 via-teal-50 to-slate-50 shadow-2xl relative flex flex-col overflow-hidden sm:rounded-[36px] sm:border-[8px] sm:border-slate-800">
+    
+    <!-- Top Notch / Status Bar Simulation -->
+    <div class="hidden sm:flex bg-slate-800 text-white text-[11px] justify-between items-center px-6 py-1 select-none font-medium z-50">
+      <span>12:30</span>
+      <div class="w-24 h-4 bg-black rounded-full absolute left-1/2 -translate-x-1/2"></div>
+      <div class="flex items-center gap-1.5">
+        <i class="fa-solid fa-signal text-[9px]"></i>
+        <i class="fa-solid fa-wifi text-[9px]"></i>
+        <i class="fa-solid fa-battery-three-quarters text-[10px]"></i>
+      </div>
+    </div>
+
+    <!-- App Dynamic Screens Area -->
+    <div id="app-content" class="flex-1 overflow-y-auto pb-24 relative">
+      <!-- Pages render here -->
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="absolute top-6 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[90%]"></div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="absolute bottom-0 left-0 right-0 h-20 glass-nav border-t border-gray-200/50 flex justify-around items-center z-40 px-2 sm:rounded-b-[28px]">
+      <!-- Feed Tab -->
+      <a href="#feed" id="nav-feed" class="flex flex-col items-center justify-center w-14 h-14 text-gray-400 hover:text-emerald-600 transition-all duration-300 relative">
+        <i class="fa-solid fa-rectangle-list text-xl"></i>
+        <span class="text-[10px] mt-1 font-medium">Feed</span>
+        <span class="dot-indicator absolute bottom-1 w-1.5 h-1.5 bg-emerald-500 rounded-full hidden"></span>
+      </a>
+
+      <!-- My Items Tab -->
+      <a href="#myitems" id="nav-myitems" class="flex flex-col items-center justify-center w-14 h-14 text-gray-400 hover:text-emerald-600 transition-all duration-300 relative">
+        <i class="fa-solid fa-box-open text-xl"></i>
+        <span class="text-[10px] mt-1 font-medium">My Items</span>
+        <span class="dot-indicator absolute bottom-1 w-1.5 h-1.5 bg-emerald-500 rounded-full hidden"></span>
+      </a>
+
+      <!-- Center Post Button -->
+      <a href="#post" id="nav-post" class="flex flex-col items-center justify-center w-16 h-16 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-lg hover:shadow-emerald-200 -translate-y-4 transition-all duration-300 btn-bounce group relative border-4 border-slate-50">
+        <i class="fa-solid fa-plus text-2xl group-hover:rotate-90 transition-transform duration-300"></i>
+      </a>
+
+      <!-- Notifications Tab -->
+      <a href="#notifications" id="nav-notifications" class="flex flex-col items-center justify-center w-14 h-14 text-gray-400 hover:text-emerald-600 transition-all duration-300 relative">
+        <i class="fa-solid fa-bell text-xl"></i>
+        <span class="text-[10px] mt-1 font-medium">Alerts</span>
+        <span id="notif-badge" class="absolute top-2 right-2 bg-red-500 text-white text-[9px] w-4.5 h-4.5 flex items-center justify-center rounded-full font-bold border border-white hidden">0</span>
+        <span class="dot-indicator absolute bottom-1 w-1.5 h-1.5 bg-emerald-500 rounded-full hidden"></span>
+      </a>
+
+      <!-- Profile Tab -->
+      <a href="#profile" id="nav-profile" class="flex flex-col items-center justify-center w-14 h-14 text-gray-400 hover:text-emerald-600 transition-all duration-300 relative">
+        <i class="fa-solid fa-user-gear text-xl"></i>
+        <span class="text-[10px] mt-1 font-medium">Profile</span>
+        <span class="dot-indicator absolute bottom-1 w-1.5 h-1.5 bg-emerald-500 rounded-full hidden"></span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- App Logic & Database Scripts -->
+  <script>
+    // --- Predefined Dhaka Micro-Community Hubs ---
+    const DHAKA_HUBS = [
+      { id: 'hub_none', name: 'None / General Area', category: 'None' },
+      { id: 'hub_m1', name: 'Mirpur 10 Metro Station', category: 'Transit' },
+      { id: 'hub_m2', name: 'Farmgate Metro Station', category: 'Transit' },
+      { id: 'hub_m3', name: 'Motijheel Metro Station', category: 'Transit' },
+      { id: 'hub_u1', name: 'Dhaka University (TSC)', category: 'Education' },
+      { id: 'hub_u2', name: 'BRAC University Campus', category: 'Education' },
+      { id: 'hub_u3', name: 'North South University', category: 'Education' },
+      { id: 'hub_s1', name: 'Bashundhara City Mall', category: 'Shopping' },
+      { id: 'hub_s2', name: 'Jamuna Future Park', category: 'Shopping' },
+      { id: 'hub_p1', name: 'Dhanmondi Lake Park', category: 'Recreation' }
+    ];
+
+    const DHAKA_AREAS = [
+      'Gulshan', 'Banani', 'Dhanmondi', 'Mirpur', 'Uttara', 
+      'Mohammadpur', 'Bashundhara', 'Old Dhaka', 'Baridhara', 'Motijheel'
+    ];
+
+    const CATEGORIES = ['Electronics', 'Documents', 'Keys', 'Bag', 'Clothing', 'Other'];
+
+    // --- Seed Data ---
+    const initialUsers = [
+      { id: 'user_1', name: 'Rafiq Hasan', email: 'rafiq@example.com', area: 'Gulshan', karma: 45, rewards: 500, phone: '01712345678', avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150&q=80' },
+      { id: 'user_2', name: 'Nusrat Jahan', email: 'nusrat@example.com', area: 'Dhanmondi', karma: 80, rewards: 1200, phone: '01812345678', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150&q=80' },
+      { id: 'user_3', name: 'Karim Ahmed', email: 'karim@example.com', area: 'Uttara', karma: 15, rewards: 0, phone: '01912345678', avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=150&h=150&q=80' }
+    ];
+
+    const initialItems = [
+      {
+        id: 'item_1',
+        title: 'iPhone 13 Pro Max Sierra Blue',
+        description: 'Found a Sierra Blue iPhone 13 Pro Max in a rickshaw going from Dhanmondi 27 to Kalabagan. The phone is locked. It has a transparent back cover with a small sticker of a cartoon character on it.',
+        category: 'Electronics',
+        type: 'found',
+        area: 'Dhanmondi',
+        landmark: 'Dhanmondi 27 Rickshaw Stand',
+        hubId: 'hub_p1',
+        photos: ['https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=600&q=80'],
+        userId: 'user_2',
+        status: 'active',
+        urgent: false,
+        reward: 0,
+        date: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: 'item_2',
+        title: 'Brown Leather Wallet',
+        description: 'Lost my brown leather wallet containing my NID card, driving license, and some cash near Gulshan 2 circle. It is a premium leather wallet with a small metal logo on the bottom right corner.',
+        category: 'Documents',
+        type: 'lost',
+        area: 'Gulshan',
+        landmark: 'Near Gulshan 2 Circle',
+        hubId: 'hub_none',
+        photos: ['https://images.unsplash.com/photo-1627124765135-56a3001099ab?auto=format&fit=crop&w=600&q=80'],
+        userId: 'user_1',
+        status: 'active',
+        urgent: true,
+        reward: 1000,
+        secretCode: 'NID card ends with birth year 1998',
+        date: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: 'item_3',
+        title: 'Keyring with 4 Keys & Red Tag',
+        description: 'Found a keyring with 4 keys and a red leather keychain near Dhanmondi Lake park walk path.',
+        category: 'Keys',
+        type: 'found',
+        area: 'Dhanmondi',
+        landmark: 'Dhanmondi Lake Walk Path',
+        hubId: 'hub_p1',
+        photos: ['https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=600&q=80'],
+        userId: 'user_2',
+        status: 'matched',
+        urgent: false,
+        reward: 0,
+        date: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: 'item_4',
+        title: 'House & Cabinet Keys',
+        description: 'Lost my house keys on a keyring with a red keychain while jogging at Dhanmondi Lake.',
+        category: 'Keys',
+        type: 'lost',
+        area: 'Dhanmondi',
+        landmark: 'Dhanmondi Lake Jogging Track',
+        hubId: 'hub_p1',
+        photos: ['https://images.unsplash.com/photo-1619552994960-91ad6f6cb1cc?auto=format&fit=crop&w=600&q=80'],
+        userId: 'user_3',
+        status: 'matched',
+        urgent: false,
+        reward: 0,
+        date: new Date(Date.now() - 25 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: 'item_5',
+        title: 'Blue Nike College Backpack',
+        description: 'Lost my college backpack containing textbooks, engineering calculators, and personal notes. It has a small rip on the left pocket.',
+        category: 'Bag',
+        type: 'lost',
+        area: 'Uttara',
+        landmark: 'Sector 4 Kabristan Road',
+        hubId: 'hub_none',
+        photos: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80'],
+        userId: 'user_3',
+        status: 'active',
+        urgent: false,
+        reward: 500,
+        secretCode: 'Calculator has writing "K.A." on back',
+        date: new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: 'item_6',
+        title: 'Silver Seiko Wristwatch',
+        description: 'Found a silver Seiko men wristwatch on a bench near Banani 11 bridge.',
+        category: 'Clothing',
+        type: 'found',
+        area: 'Banani',
+        landmark: 'Bench near Banani 11 Bridge',
+        hubId: 'hub_none',
+        photos: ['https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80'],
+        userId: 'user_1',
+        status: 'active',
+        urgent: false,
+        reward: 0,
+        date: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: 'item_7',
+        title: 'National ID Card (Nusrat)',
+        description: 'Lost my National ID card near Farmgate. The name on the card is Nusrat Jahan.',
+        category: 'Documents',
+        type: 'lost',
+        area: 'Dhanmondi',
+        landmark: 'Farmgate Footover Bridge',
+        hubId: 'hub_m2',
+        photos: [],
+        userId: 'user_2',
+        status: 'active',
+        urgent: true,
+        reward: 200,
+        secretCode: 'Card number ends with 4321',
+        date: new Date(Date.now() - 72 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: 'item_8',
+        title: 'Red Handbag with Cosmetics',
+        description: 'Found a red designer handbag containing some cosmetic items, keys, and a notebook inside Bashundhara City shopping mall.',
+        category: 'Bag',
+        type: 'found',
+        area: 'Bashundhara',
+        landmark: 'Bashundhara City Level 3',
+        hubId: 'hub_s1',
+        photos: ['https://images.unsplash.com/photo-1566150905458-1bf1fc15a690?auto=format&fit=crop&w=600&q=80'],
+        userId: 'user_3',
+        status: 'returned',
+        urgent: false,
+        reward: 0,
+        date: new Date(Date.now() - 96 * 60 * 60 * 1000).toISOString()
+      }
+    ];
+
+    const initialMatches = [
+      {
+        id: 'match_1',
+        lostItemId: 'item_4',
+        foundItemId: 'item_3',
+        status: 'proof_shared',
+        proofImage: 'https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=600&q=80',
+        createdAt: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString(),
+        users: ['user_3', 'user_2'],
+        returnConfirms: { user_3: false, user_2: false }
+      },
+      {
+        id: 'match_2',
+        lostItemId: 'item_7',
+        foundItemId: 'item_8',
+        status: 'returned',
+        proofImage: '',
+        createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+        users: ['user_2', 'user_3'],
+        returnConfirms: { user_2: true, user_3: true }
+      }
+    ];
+
+    const initialMessages = [
+      {
+        id: 'msg_1',
+        matchId: 'match_1',
+        senderId: 'user_2',
+        text: 'Hello, I found a set of keys with a red keychain. Is this yours?',
+        timestamp: new Date(Date.now() - 10 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: 'msg_2',
+        matchId: 'match_1',
+        senderId: 'user_3',
+        text: "Yes, that's mine! It has my house key and cabinet key.",
+        timestamp: new Date(Date.now() - 9 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: 'msg_3',
+        matchId: 'match_1',
+        senderId: 'user_2',
+        text: 'Please upload a photo of the keys or describe the other items on the ring as proof.',
+        timestamp: new Date(Date.now() - 8 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: 'msg_4',
+        matchId: 'match_1',
+        senderId: 'user_3',
+        text: 'Uploaded the photo of the keys from my backup. Please verify.',
+        timestamp: new Date(Date.now() - 7 * 60 * 60 * 1000).toISOString(),
+        proofAttached: true
+      }
+    ];
+
+    const initialNotifications = [
+      {
+        id: 'notif_1',
+        userId: 'user_1',
+        text: 'Welcome to Khuje Pao! Start by posting or browsing items.',
+        link: '#feed',
+        read: true,
+        timestamp: new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: 'notif_2',
+        userId: 'user_2',
+        text: 'Karim Ahmed uploaded proof for the Keys match.',
+        link: '#match/match_1',
+        read: false,
+        timestamp: new Date(Date.now() - 7 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        id: 'notif_3',
+        userId: 'user_1',
+        text: 'A match suggestion is pending action for your items.',
+        link: '#myitems',
+        read: false,
+        timestamp: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString()
+      }
+    ];
+
+    // --- State Initialization ---
+    function initializeStorage() {
+      if (!localStorage.getItem('kp_users')) localStorage.setItem('kp_users', JSON.stringify(initialUsers));
+      if (!localStorage.getItem('kp_items')) localStorage.setItem('kp_items', JSON.stringify(initialItems));
+      if (!localStorage.getItem('kp_matches')) localStorage.setItem('kp_matches', JSON.stringify(initialMatches));
+      if (!localStorage.getItem('kp_messages')) localStorage.setItem('kp_messages', JSON.stringify(initialMessages));
+      if (!localStorage.getItem('kp_notifications')) localStorage.setItem('kp_notifications', JSON.stringify(initialNotifications));
+      if (!localStorage.getItem('kp_current_user')) localStorage.setItem('kp_current_user', 'user_1');
+    }
+    initializeStorage();
+
+    const getDB = (key) => JSON.parse(localStorage.getItem('kp_' + key));
+    const saveDB = (key, data) => localStorage.setItem('kp_' + key, JSON.stringify(data));
+
+    function getCurrentUser() {
+      const uId = localStorage.getItem('kp_current_user');
+      if (!uId) return null;
+      return getDB('users').find(u => u.id === uId) || null;
+    }
+
+    // --- Helper Functions ---
+    function timeAgo(dateString) {
+      const now = new Date();
+      const past = new Date(dateString);
+      const diffMs = now - past;
+      const diffMins = Math.floor(diffMs / 60000);
+      const diffHours = Math.floor(diffMins / 60);
+      const diffDays = Math.floor(diffHours / 24);
+
+      if (diffMins < 60) return `${diffMins} mins ago`;
+      if (diffHours < 24) return `${diffHours} hours ago`;
+      return `${diffDays} days ago`;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      let bg = 'bg-emerald-600 text-white';
+      let icon = '<i class="fa-solid fa-circle-check"></i>';
+      if (type === 'error') {
+        bg = 'bg-red-500 text-white';
+        icon = '<i class="fa-solid fa-circle-exclamation"></i>';
+      } else if (type === 'info') {
+        bg = 'bg-amber-500 text-slate-900';
+        icon = '<i class="fa-solid fa-circle-info"></i>';
+      }
+
+      toast.className = `flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg transition-all duration-300 translate-y-4 opacity-0 ${bg}`;
+      toast.innerHTML = `
+        <span class="text-lg">${icon}</span>
+        <p class="text-xs font-semibold flex-1">${message}</p>
+      `;
+
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      }, 50);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-[-10px]');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function updateNotifBadge() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const unreadCount = getDB('notifications').filter(n => n.userId === user.id && !n.read).length;
+      const badge = document.getElementById('notif-badge');
+      if (unreadCount > 0) {
+        badge.innerText = unreadCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function setNavbarActive(tabName) {
+      const tabs = ['feed', 'myitems', 'post', 'notifications', 'profile'];
+      tabs.forEach(tab => {
+        const link = document.getElementById(`nav-${tab}`);
+        if (!link) return;
+        const dot = link.querySelector('.dot-indicator');
+        if (tab === tabName) {
+          link.classList.add('text-emerald-600');
+          link.classList.remove('text-gray-400');
+          if (dot) dot.classList.remove('hidden');
+        } else {
+          link.classList.remove('text-emerald-600');
+          link.classList.add('text-gray-400');
+          if (dot) dot.classList.add('hidden');
+        }
+      });
+    }
+
+    // --- Search Similarity Auto-Matching Engine ---
+    function findPotentialMatches(currentItem) {
+      const allItems = getDB('items') || [];
+      return allItems.filter(item => {
+        if (item.type === currentItem.type) return false;
+        if (item.status === 'deleted' || item.status === 'returned') return false;
+        
+        let score = 0;
+        // Category Match
+        if (item.category === currentItem.category) score += 3;
+        // Location Match
+        if (item.area === currentItem.area) score += 2;
+        // Hub Match
+        if (item.hubId && currentItem.hubId && item.hubId !== 'hub_none' && item.hubId === currentItem.hubId) score += 4;
+        // Substring Name similarity
+        const titleA = currentItem.title.toLowerCase();
+        const titleB = item.title.toLowerCase();
+        if (titleA.includes(titleB) || titleB.includes(titleA)) score += 2;
+
+        item.matchScore = score;
+        return score >= 3; 
+      }).sort((a, b) => b.matchScore - a.matchScore).slice(0, 3);
+    }
+
+    // --- Router ---
+    function router() {
+      const hash = window.location.hash || '#feed';
+      const root = document.getElementById('app-content');
+      root.scrollTop = 0;
+
+      let view = hash;
+      let param = null;
+      if (hash.includes('/')) {
+        const parts = hash.split('/');
+        view = parts[0];
+        param = parts[1];
+      }
+
+      updateNotifBadge();
+
+      const navMapping = {
+        '#feed': 'feed',
+        '#myitems': 'myitems',
+        '#post': 'post',
+        '#notifications': 'notifications',
+        '#profile': 'profile',
+        '#leaderboard': 'profile'
+      };
+      setNavbarActive(navMapping[view] || '');
+
+      const user = getCurrentUser();
+      if (!user && view !== '#profile') {
+        renderAuthRedirect();
+        return;
+      }
+
+      switch (view) {
+        case '#feed':
+          renderFeed();
+          break;
+        case '#myitems':
+          renderMyItems();
+          break;
+        case '#post':
+          renderPost();
+          break;
+        case '#item':
+          renderItemDetail(param);
+          break;
+        case '#match':
+          renderMatch(param);
+          break;
+        case '#notifications':
+          renderNotifications();
+          break;
+        case '#profile':
+          renderProfile();
+          break;
+        case '#leaderboard':
+          renderLeaderboard();
+          break;
+        default:
+          renderFeed();
+      }
+    }
+
+    function renderAuthRedirect() {
+      const root = document.getElementById('app-content');
+      root.innerHTML = `
+        <div class="h-full flex flex-col justify-center items-center px-8 text-center bg-gradient-to-tr from-emerald-50 to-slate-100">
+          <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center text-4xl mb-6 shadow-sm">🔍</div>
+          <h2 class="text-2xl font-bold text-slate-800 mb-2">Welcome to Khuje Pao</h2>
+          <p class="text-sm text-gray-500 mb-8 max-w-xs">Dhaka's leading community platform for recovering lost belongings. Please set up a profile to begin.</p>
+          <button onclick="loginAsDefaultUser()" class="w-full py-4 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl font-semibold shadow-md btn-bounce transition-all">
+            Join as Rafiq Hasan (Default)
+          </button>
+        </div>
+      `;
+    }
+
+    function loginAsDefaultUser() {
+      localStorage.setItem('kp_current_user', 'user_1');
+      showToast('Logged in as Rafiq Hasan');
+      window.location.hash = '#feed';
+    }
+
+    // --- View Renderers ---
+
+    // 1. Feed View (#feed)
+    let currentFeedTab = 'found'; 
+    let feedSearchQuery = '';
+    let selectedHubFilter = 'all';
+
+    function renderFeed() {
+      const root = document.getElementById('app-content');
+      const items = getDB('items') || [];
+      const user = getCurrentUser();
+
+      // Filter active items based on tab, query & Hubs
+      const filtered = items.filter(item => {
+        const matchesTab = item.type === currentFeedTab;
+        const matchesSearch = item.title.toLowerCase().includes(feedSearchQuery.toLowerCase()) || 
+                              item.area.toLowerCase().includes(feedSearchQuery.toLowerCase());
+        const matchesHub = selectedHubFilter === 'all' || item.hubId === selectedHubFilter;
+        const isNotDeleted = item.status !== 'deleted';
+        return matchesTab && matchesSearch && matchesHub && isNotDeleted;
+      }).sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      root.innerHTML = `
+        <!-- Sticky Header & Tab Panel -->
+        <div class="sticky top-0 bg-white/95 backdrop-blur-md z-30 px-5 pt-5 pb-3 border-b border-gray-100 shadow-sm">
+          <div class="flex justify-between items-center mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🔍</span>
+              <div>
+                <h1 class="text-xl font-extrabold text-slate-800 tracking-tight leading-none">Khuje Pao</h1>
+                <p class="text-[9px] font-semibold text-emerald-600 uppercase tracking-widest mt-0.5">Dhaka Helpdesk</p>
+              </div>
+            </div>
+            
+            <a href="#notifications" class="relative w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-700 transition">
+              <i class="fa-solid fa-bell"></i>
+              <span id="header-notif-badge" class="absolute -top-1 -right-1 bg-red-500 text-white text-[8px] w-4.5 h-4.5 rounded-full flex items-center justify-center font-bold border border-white hidden">0</span>
+            </a>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="relative flex items-center mb-3">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 text-gray-400"></i>
+            <input type="text" id="feed-search" placeholder="Search wallet, keys, Dhaka areas..." 
+              value="${feedSearchQuery}" 
+              class="w-full pl-11 pr-12 py-3 bg-slate-100 border border-transparent rounded-2xl text-xs focus:bg-white focus:border-emerald-500 focus:outline-none transition-all placeholder-gray-400"
+            />
+            ${feedSearchQuery ? `
+              <button onclick="clearSearch()" class="absolute right-4 text-gray-400 hover:text-slate-600">
+                <i class="fa-solid fa-circle-xmark"></i>
+              </button>
+            ` : `
+              <button onclick="simulatePullToRefresh()" class="absolute right-4 text-emerald-600 hover:text-emerald-700 font-bold text-sm">
+                <i class="fa-solid fa-arrows-rotate"></i>
+              </button>
+            `}
+          </div>
+
+          <!-- Micro-Community Hub Selector (Horizontal Scrolling) -->
+          <div class="flex gap-2 overflow-x-auto pb-2 mb-3 -mx-2 px-2 scrollbar-none">
+            <button onclick="filterByHub('all')" class="shrink-0 px-3.5 py-1.5 rounded-full text-[10px] font-bold transition-all ${selectedHubFilter === 'all' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-gray-500'}">
+              All Dhaka Hubs
+            </button>
+            ${DHAKA_HUBS.filter(h => h.id !== 'hub_none').map(hub => `
+              <button onclick="filterByHub('${hub.id}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-[10px] font-bold transition-all ${selectedHubFilter === hub.id ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-gray-500'}">
+                📍 ${hub.name}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Tabs (Lost/Found Toggle) -->
+          <div class="flex gap-2 p-1 bg-slate-100 rounded-xl">
+            <button onclick="setFeedTab('found')" class="flex-1 py-2 text-xs font-bold rounded-lg transition-all ${currentFeedTab === 'found' ? 'bg-white text-emerald-600 shadow-sm' : 'text-gray-500 hover:text-slate-800'}">
+              💚 Found Items
+            </button>
+            <button onclick="setFeedTab('lost')" class="flex-1 py-2 text-xs font-bold rounded-lg transition-all ${currentFeedTab === 'lost' ? 'bg-white text-red-500 shadow-sm' : 'text-gray-500 hover:text-slate-800'}">
+              💔 Lost Items
+            </button>
+          </div>
+        </div>
+
+        <!-- Feed List container -->
+        <div id="feed-items-container" class="p-5 flex flex-col gap-4">
+          ${filtered.length === 0 ? `
+            <div class="py-20 text-center flex flex-col items-center justify-center">
+              <span class="text-5xl mb-4">📦</span>
+              <h3 class="text-sm font-bold text-slate-700">No items matching your filter</h3>
+              <p class="text-xs text-gray-400 mt-1 max-w-xs px-8">Be the first to post if you've lost or found something around this hub!</p>
+            </div>
+          ` : filtered.map(item => renderFeedCard(item)).join('')}
+        </div>
+
+        <!-- Floating Action Button -->
+        <a href="#post" class="fixed bottom-24 right-5 sm:right-[calc(50%-195px)] w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full flex items-center justify-center shadow-lg shadow-emerald-200 transition btn-bounce z-40">
+          <i class="fa-solid fa-plus text-xl"></i>
+        </a>
+      `;
+
+      const searchInput = document.getElementById('feed-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          feedSearchQuery = e.target.value;
+          renderFeedItemsOnly();
+        });
+      }
+
+      const unreadCount = getDB('notifications').filter(n => n.userId === user.id && !n.read).length;
+      const headerBadge = document.getElementById('header-notif-badge');
+      if (headerBadge) {
+        if (unreadCount > 0) {
+          headerBadge.innerText = unreadCount;
+          headerBadge.classList.remove('hidden');
+        } else {
+          headerBadge.classList.add('hidden');
+        }
+      }
+    }
+
+    function renderFeedCard(item) {
+      const typeBadge = item.type === 'found' 
+        ? '<span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-200"><i class="fa-solid fa-circle-check text-[8px] mr-1"></i>Found</span>'
+        : '<span class="bg-red-50 text-red-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-red-200"><i class="fa-solid fa-triangle-exclamation text-[8px] mr-1"></i>Lost</span>';
+
+      const photoUrl = item.photos && item.photos.length > 0 
+        ? item.photos[0] 
+        : `https://picsum.photos/300/200?random=${item.id.replace(/\D/g, '') || Math.floor(Math.random()*100)}`;
+
+      const hub = DHAKA_HUBS.find(h => h.id === item.hubId);
+      const locationText = hub && hub.id !== 'hub_none' ? hub.name : item.area;
+
+      return `
+        <div onclick="window.location.hash='#item/${item.id}'" class="glass-card rounded-2xl overflow-hidden hover:shadow-md cursor-pointer transition-all duration-300 flex flex-col relative border border-white/50">
+          
+          <!-- Image Header Area -->
+          <div class="relative h-44 w-full bg-slate-200 overflow-hidden">
+            <img src="${photoUrl}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            
+            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
+              ${typeBadge}
+              ${item.urgent ? '<span class="bg-red-500 text-white text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full shadow-sm animate-pulse flex items-center gap-1"><i class="fa-solid fa-fire text-[8px]"></i> Urgent</span>' : ''}
+              ${item.reward > 0 ? `<span class="bg-amber-500 text-slate-900 text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-sm flex items-center gap-1"><i class="fa-solid fa-coins text-[8px]"></i> Tk ${item.reward}</span>` : ''}
+            </div>
+            
+            <div class="absolute bottom-3 left-3 bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded-lg text-white text-[10px] font-medium flex items-center gap-1">
+              <i class="fa-solid fa-location-dot text-red-400"></i> ${locationText}
+            </div>
+          </div>
+
+          <!-- Bottom Card Content -->
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start gap-2 mb-1.5">
+                <h3 class="font-bold text-slate-800 text-sm leading-tight line-clamp-1">${item.title}</h3>
+                <span class="text-[10px] text-gray-400 shrink-0 font-medium">${timeAgo(item.date)}</span>
+              </div>
+              <p class="text-xs text-gray-500 line-clamp-2 leading-relaxed mb-3">${item.description}</p>
+            </div>
+            
+            <div class="border-t border-slate-100 pt-2.5 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wide bg-slate-100 px-2 py-0.5 rounded-md">${item.category}</span>
+              </div>
+              <span class="text-[11px] text-emerald-600 font-bold flex items-center gap-0.5">
+                View Details <i class="fa-solid fa-chevron-right text-[8px]"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeedItemsOnly() {
+      const items = getDB('items') || [];
+      const filtered = items.filter(item => {
+        const matchesTab = item.type === currentFeedTab;
+        const matchesSearch = item.title.toLowerCase().includes(feedSearchQuery.toLowerCase()) || 
+                              item.area.toLowerCase().includes(feedSearchQuery.toLowerCase());
+        const matchesHub = selectedHubFilter === 'all' || item.hubId === selectedHubFilter;
+        const isNotDeleted = item.status !== 'deleted';
+        return matchesTab && matchesSearch && matchesHub && isNotDeleted;
+      }).sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      const container = document.getElementById('feed-items-container');
+      if (!container) return;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="py-20 text-center flex flex-col items-center justify-center">
+            <span class="text-5xl mb-4">📦</span>
+            <h3 class="text-sm font-bold text-slate-700">No items matching search</h3>
+            <p class="text-xs text-gray-400 mt-1 max-w-xs px-8">Be the first to post if you've lost or found something around this hub!</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = filtered.map(item => renderFeedCard(item)).join('');
+      }
+    }
+
+    function setFeedTab(tab) {
+      currentFeedTab = tab;
+      renderFeed();
+    }
+
+    function filterByHub(hubId) {
+      selectedHubFilter = hubId;
+      renderFeed();
+    }
+
+    function clearSearch() {
+      feedSearchQuery = '';
+      renderFeed();
+    }
+
+    function simulatePullToRefresh() {
+      showToast('Refreshing feed...', 'info');
+      setTimeout(() => {
+        renderFeed();
+        showToast('Feed updated successfully!');
+      }, 800);
+    }
+
+    // 2. Post Item View (#post) – Multi-Step Form
+    let postFormStep = 1;
+    let postFormState = {
+      type: '', 
+      title: '',
+      description: '',
+      category: '',
+      photos: [],
+      area: '',
+      landmark: '',
+      hubId: 'hub_none',
+      secretCode: '',
+      reward: 0,
+      urgent: false
+    };
+
+    function resetPostForm() {
+      postFormStep = 1;
+      postFormState = {
+        type: '',
+        title: '',
+        description: '',
+        category: '',
+        photos: [],
+        area: '',
+        landmark: '',
+        hubId: 'hub_none',
+        secretCode: '',
+        reward: 0,
+        urgent: false
+      };
+    }
+
+    function renderPost() {
+      const root = document.getElementById('app-content');
+      const totalSteps = postFormState.type === 'lost' ? 6 : 5;
+      const progressPct = Math.round((postFormStep / totalSteps) * 100);
+
+      let stepContent = '';
+      switch (postFormStep) {
+        case 1: stepContent = renderPostStep1(); break;
+        case 2: stepContent = renderPostStep2(); break;
+        case 3: stepContent = renderPostStep3(); break;
+        case 4: stepContent = renderPostStep4(); break;
+        case 5: stepContent = postFormState.type === 'lost' ? renderPostStep5() : renderPostStep6(); break;
+        case 6: stepContent = renderPostStep6(); break;
+      }
+
+      root.innerHTML = `
+        <div class="px-5 py-6">
+          <div class="flex items-center justify-between mb-6">
+            <h1 class="text-xl font-bold text-slate-800">Post an Item</h1>
+            <button onclick="cancelPost()" class="text-gray-400 hover:text-slate-600 text-sm font-semibold">Cancel</button>
+          </div>
+
+          <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden mb-6 flex relative">
+            <div class="bg-emerald-500 h-full transition-all duration-300" style="width: ${progressPct}%"></div>
+          </div>
+          
+          <div class="flex justify-between items-center text-[10px] font-bold text-slate-400 mb-6 uppercase tracking-wider">
+            <span>Step ${postFormStep} of ${totalSteps}</span>
+            <span>${progressPct}% Complete</span>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 flex flex-col gap-5 min-h-[460px]">
+            ${stepContent}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPostStep1() {
+      return `
+        <div class="text-center py-4 flex-1 flex flex-col justify-between">
+          <div>
+            <h2 class="text-lg font-bold text-slate-800">What would you like to report?</h2>
+            <p class="text-xs text-gray-500 mt-1">Select the option that best fits your situation.</p>
+          </div>
+
+          <div class="flex flex-col gap-4 my-8">
+            <button onclick="setPostType('lost')" class="p-6 rounded-2xl border-2 border-red-100 bg-red-50/50 hover:bg-red-50 text-left flex items-center justify-between transition-all group btn-bounce">
+              <div class="flex items-center gap-4">
+                <span class="text-3xl bg-red-500 text-white w-14 h-14 rounded-xl flex items-center justify-center shadow-md shadow-red-200"><i class="fa-solid fa-location-crosshairs"></i></span>
+                <div>
+                  <h3 class="font-extrabold text-red-600 text-sm uppercase tracking-wider">I Lost Something</h3>
+                  <p class="text-xs text-gray-500 mt-0.5 font-medium">Post a request to find my lost item</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-red-300 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+
+            <button onclick="setPostType('found')" class="p-6 rounded-2xl border-2 border-emerald-100 bg-emerald-50/50 hover:bg-emerald-50 text-left flex items-center justify-between transition-all group btn-bounce">
+              <div class="flex items-center gap-4">
+                <span class="text-3xl bg-emerald-500 text-white w-14 h-14 rounded-xl flex items-center justify-center shadow-md shadow-emerald-200"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <div>
+                  <h3 class="font-extrabold text-emerald-600 text-sm uppercase tracking-wider">I Found Something</h3>
+                  <p class="text-xs text-gray-500 mt-0.5 font-medium">Help return someone's lost property</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-emerald-300 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+          </div>
+
+          <div class="text-[10px] text-gray-400 font-medium">Your posting must align with Khuje Pao terms.</div>
+        </div>
+      `;
+    }
+
+    function setPostType(type) {
+      postFormState.type = type;
+      postFormStep = 2;
+      renderPost();
+    }
+
+    function renderPostStep2() {
+      return `
+        <div class="flex-1 flex flex-col justify-between">
+          <div class="flex flex-col gap-4">
+            <h2 class="text-base font-bold text-slate-800">Tell us what the item is</h2>
+            
+            <div class="flex flex-col gap-1.5">
+              <label class="text-xs font-semibold text-slate-600">Item Title *</label>
+              <input type="text" id="post-title" placeholder="e.g. Black Leather Wallet, Keys, iPhone 13" 
+                value="${postFormState.title}"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs focus:border-emerald-500 focus:outline-none" 
+              />
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label class="text-xs font-semibold text-slate-600">Category *</label>
+              <select id="post-category" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs focus:border-emerald-500 focus:outline-none">
+                <option value="">Select Category</option>
+                ${CATEGORIES.map(cat => `<option value="${cat}" ${postFormState.category === cat ? 'selected' : ''}>${cat}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label class="text-xs font-semibold text-slate-600">Description *</label>
+              <textarea id="post-desc" rows="4" placeholder="Mention key distinguishing features (scratches, colors, marks). Do not post confidential pins." 
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs focus:border-emerald-500 focus:outline-none resize-none">${postFormState.description}</textarea>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center gap-3 pt-4 border-t border-slate-100">
+            <button onclick="prevStep()" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl btn-bounce">Back</button>
+            <button onclick="validateStep2()" class="flex-1 py-3 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl btn-bounce">Next</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function validateStep2() {
+      const title = document.getElementById('post-title').value.trim();
+      const category = document.getElementById('post-category').value;
+      const desc = document.getElementById('post-desc').value.trim();
+
+      if (!title || !category || !desc) {
+        showToast('All fields marked with * are required.', 'error');
+        return;
+      }
+
+      postFormState.title = title;
+      postFormState.category = category;
+      postFormState.description = desc;
+      postFormStep = 3;
+      renderPost();
+    }
+
+    function renderPostStep3() {
+      return `
+        <div class="flex-1 flex flex-col justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-800">Attach Photos</h2>
+            <p class="text-xs text-gray-500 mt-1">Pictures help others identify the item instantly. Max 3 photos.</p>
+
+            <div class="border-2 border-dashed border-slate-200 rounded-2xl p-6 mt-6 flex flex-col items-center justify-center text-center hover:border-emerald-500 transition relative">
+              <input type="file" id="post-photos-input" accept="image/*" multiple class="absolute inset-0 opacity-0 cursor-pointer" onchange="handlePhotoUpload(event)" />
+              <i class="fa-solid fa-cloud-arrow-up text-3xl text-emerald-500 mb-2"></i>
+              <span class="text-xs font-bold text-slate-700">Click to Select Photos</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 mt-6" id="post-photos-preview">
+              ${postFormState.photos.map((src, idx) => `
+                <div class="relative h-20 rounded-xl overflow-hidden border border-slate-100 bg-slate-100">
+                  <img src="${src}" class="w-full h-full object-cover" />
+                  <button onclick="removePostPhoto(${idx})" class="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-[9px] hover:bg-red-600">
+                    <i class="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center gap-3 pt-4 border-t border-slate-100">
+            <button onclick="prevStep()" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl btn-bounce">Back</button>
+            <button onclick="nextStep()" class="flex-1 py-3 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl btn-bounce">Next</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function handlePhotoUpload(event) {
+      const files = event.target.files;
+      if (!files) return;
+
+      const remainingSlots = 3 - postFormState.photos.length;
+      const filesToProcess = Math.min(files.length, remainingSlots);
+
+      for (let i = 0; i < filesToProcess; i++) {
+        const file = files[i];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          postFormState.photos.push(e.target.result);
+          renderPost();
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function removePostPhoto(index) {
+      postFormState.photos.splice(index, 1);
+      renderPost();
+    }
+
+    function renderPostStep4() {
+      return `
+        <div class="flex-1 flex flex-col justify-between">
+          <div class="flex flex-col gap-4">
+            <h2 class="text-base font-bold text-slate-800">Dhaka Location details</h2>
+            <p class="text-xs text-gray-500 mt-1">Which hub or area was this item lost or found in?</p>
+
+            <div class="flex flex-col gap-1.5 mt-2">
+              <label class="text-xs font-semibold text-slate-600">Dhaka Area *</label>
+              <select id="post-area" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs focus:border-emerald-500 focus:outline-none">
+                <option value="">Select Area</option>
+                ${DHAKA_AREAS.map(area => `<option value="${area}" ${postFormState.area === area ? 'selected' : ''}>${area}</option>`).join('')}
+              </select>
+            </div>
+
+            <!-- Predefined Hub integration -->
+            <div class="flex flex-col gap-1.5">
+              <label class="text-xs font-semibold text-slate-600">Micro-Community Hub (Optional)</label>
+              <select id="post-hub" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs focus:border-emerald-500 focus:outline-none">
+                ${DHAKA_HUBS.map(hub => `<option value="${hub.id}" ${postFormState.hubId === hub.id ? 'selected' : ''}>${hub.name}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label class="text-xs font-semibold text-slate-600">Landmark / Place Details</label>
+              <input type="text" id="post-landmark" placeholder="e.g. Near Star Kabab, TSC tea stall" 
+                value="${postFormState.landmark}"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs focus:border-emerald-500 focus:outline-none" 
+              />
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center gap-3 pt-4 border-t border-slate-100">
+            <button onclick="prevStep()" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl btn-bounce">Back</button>
+            <button onclick="validateStep4()" class="flex-1 py-3 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl btn-bounce">Next</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function validateStep4() {
+      const area = document.getElementById('post-area').value;
+      const hubId = document.getElementById('post-hub').value;
+      const landmark = document.getElementById('post-landmark').value.trim();
+
+      if (!area) {
+        showToast('Please select a valid Dhaka area.', 'error');
+        return;
+      }
+
+      postFormState.area = area;
+      postFormState.hubId = hubId;
+      postFormState.landmark = landmark;
+      
+      postFormStep = 5;
+      renderPost();
+    }
+
+    function renderPostStep5() {
+      return `
+        <div class="flex-1 flex flex-col justify-between">
+          <div class="flex flex-col gap-4">
+            <h2 class="text-base font-bold text-slate-800">Claim Details & Incentives</h2>
+            <p class="text-xs text-gray-500">Provide verification information and/or rewards.</p>
+
+            <div class="flex flex-col gap-1.5 mt-2">
+              <label class="text-xs font-semibold text-slate-600">Secret Verification Code / Hint *</label>
+              <input type="text" id="post-secret" placeholder="e.g. Birth year on NID card, key cover brand" 
+                value="${postFormState.secretCode}"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs focus:border-emerald-500 focus:outline-none" 
+              />
+              <span class="text-[9px] text-gray-400">Used for verification. Hidden from general listings.</span>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label class="text-xs font-semibold text-slate-600">Cash Reward (Tk) (Optional)</label>
+              <input type="number" id="post-reward" placeholder="e.g. 500" 
+                value="${postFormState.reward || ''}"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs focus:border-emerald-500 focus:outline-none" 
+              />
+            </div>
+
+            <div class="flex items-center justify-between p-3.5 bg-slate-50 border border-slate-100 rounded-xl mt-2">
+              <div class="flex flex-col">
+                <span class="text-xs font-bold text-slate-700 flex items-center gap-1"><i class="fa-solid fa-fire text-red-500"></i> Mark as Urgent</span>
+                <span class="text-[9px] text-gray-400">Prioritizes listing at the top of feeds</span>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="post-urgent" class="sr-only peer" ${postFormState.urgent ? 'checked' : ''}>
+                <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-red-500"></div>
+              </label>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center gap-3 pt-4 border-t border-slate-100">
+            <button onclick="prevStep()" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl btn-bounce">Back</button>
+            <button onclick="validateStep5()" class="flex-1 py-3 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl btn-bounce">Next</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function validateStep5() {
+      const secret = document.getElementById('post-secret').value.trim();
+      const reward = parseFloat(document.getElementById('post-reward').value) || 0;
+      const urgent = document.getElementById('post-urgent').checked;
+
+      if (!secret) {
+        showToast('A secret code or security verification is required for lost claims.', 'error');
+        return;
+      }
+
+      postFormState.secretCode = secret;
+      postFormState.reward = reward;
+      postFormState.urgent = urgent;
+
+      postFormStep = 6;
+      renderPost();
+    }
+
+    function renderPostStep6() {
+      const hub = DHAKA_HUBS.find(h => h.id === postFormState.hubId);
+      const hubName = hub ? hub.name : 'None';
+
+      return `
+        <div class="flex-1 flex flex-col justify-between">
+          <div class="flex flex-col gap-4">
+            <h2 class="text-base font-bold text-slate-800">Review your Listing</h2>
+            <p class="text-xs text-gray-500">Ensure details are correct before posting.</p>
+
+            <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 flex flex-col gap-3 text-xs">
+              <div class="flex justify-between">
+                <span class="text-gray-400 font-medium">Type:</span>
+                <span class="font-extrabold uppercase ${postFormState.type === 'lost' ? 'text-red-500' : 'text-emerald-500'}">
+                  ${postFormState.type === 'lost' ? '💔 Lost' : '💚 Found'}
+                </span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400 font-medium">Title:</span>
+                <span class="font-bold text-slate-700 text-right">${postFormState.title}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400 font-medium">Category:</span>
+                <span class="font-bold text-slate-700">${postFormState.category}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400 font-medium">Location:</span>
+                <span class="font-bold text-slate-700">${postFormState.area} ${postFormState.landmark ? `(${postFormState.landmark})` : ''}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400 font-medium">Connected Hub:</span>
+                <span class="font-bold text-emerald-600">${hubName}</span>
+              </div>
+              ${postFormState.type === 'lost' ? `
+                <div class="flex justify-between">
+                  <span class="text-gray-400 font-medium">Verification Code:</span>
+                  <span class="font-semibold text-slate-700 truncate max-w-[150px]">${postFormState.secretCode}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-400 font-medium">Incentive:</span>
+                  <span class="font-extrabold text-amber-600">${postFormState.reward > 0 ? `Tk ${postFormState.reward}` : 'No Reward'}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-400 font-medium">Urgent:</span>
+                  <span class="font-bold ${postFormState.urgent ? 'text-red-500' : 'text-gray-500'}">${postFormState.urgent ? 'Yes' : 'No'}</span>
+                </div>
+              ` : ''}
+              <div class="flex justify-between">
+                <span class="text-gray-400 font-medium">Photos attached:</span>
+                <span class="font-bold text-emerald-600">${postFormState.photos.length} image(s)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center gap-3 pt-4 border-t border-slate-100">
+            <button onclick="prevStep()" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl btn-bounce">Back</button>
+            <button onclick="submitPostForm()" class="flex-1 py-3 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl btn-bounce">Post Item</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function cancelPost() {
+      if (confirm('Cancel posting? Your progress will be lost.')) {
+        resetPostForm();
+        window.location.hash = '#feed';
+      }
+    }
+
+    function submitPostForm() {
+      const items = getDB('items') || [];
+      const user = getCurrentUser();
+
+      const newItem = {
+        id: 'item_' + Date.now(),
+        title: postFormState.title,
+        description: postFormState.description,
+        category: postFormState.category,
+        type: postFormState.type,
+        area: postFormState.area,
+        landmark: postFormState.landmark,
+        hubId: postFormState.hubId,
+        photos: postFormState.photos.length > 0 ? postFormState.photos : [],
+        userId: user.id,
+        status: 'active',
+        urgent: postFormState.urgent,
+        reward: postFormState.reward,
+        secretCode: postFormState.secretCode || '',
+        date: new Date().toISOString()
+      };
+
+      items.push(newItem);
+      saveDB('items', items);
+
+      // Award Karma Points (+5 for posting)
+      user.karma += 5;
+      const users = getDB('users');
+      const idx = users.findIndex(u => u.id === user.id);
+      if (idx !== -1) {
+        users[idx] = user;
+        saveDB('users', users);
+      }
+
+      showToast('Item posted successfully! +5 Karma earned.');
+      resetPostForm();
+      
+      currentFeedTab = newItem.type;
+      window.location.hash = '#feed';
+    }
+
+
+    // 3. Item Detail View (#item/ID)
+    let currentPhotoIndex = 0;
+
+    function renderItemDetail(itemId) {
+      const root = document.getElementById('app-content');
+      const items = getDB('items') || [];
+      const item = items.find(i => i.id === itemId);
+
+      if (!item) {
+        root.innerHTML = `<div class="p-8 text-center"><p class="text-sm text-gray-500">Item not found.</p></div>`;
+        return;
+      }
+
+      const users = getDB('users') || [];
+      const poster = users.find(u => u.id === item.userId);
+      const currentUser = getCurrentUser();
+      const isOwner = currentUser && currentUser.id === item.userId;
+
+      // Handle photos display
+      const photos = item.photos && item.photos.length > 0 
+        ? item.photos 
+        : [`https://picsum.photos/600/400?random=${item.id.replace(/\D/g, '') || 99}`];
+
+      // Auto-Matching Engine Call
+      const matchesSuggestions = findPotentialMatches(item);
+
+      // Predefined Hub display
+      const hub = DHAKA_HUBS.find(h => h.id === item.hubId);
+      const hubLabel = hub && hub.id !== 'hub_none' ? `📍 ${hub.name}` : 'General Area';
+
+      root.innerHTML = `
+        <div class="relative min-h-full pb-28">
+          
+          <!-- Back & Share Header Bar -->
+          <div class="absolute top-5 left-5 right-5 flex justify-between items-center z-20">
+            <button onclick="window.history.back()" class="w-10 h-10 bg-white/95 rounded-full flex items-center justify-center text-slate-800 shadow-md backdrop-blur-sm btn-bounce">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <div class="flex gap-2">
+              <button onclick="openShareFlyerModal('${item.id}')" class="w-10 h-10 bg-emerald-500 hover:bg-emerald-600 rounded-full flex items-center justify-center text-white shadow-md btn-bounce">
+                <i class="fa-solid fa-share-nodes"></i>
+              </button>
+              <span class="px-3 py-2 bg-black/60 backdrop-blur-sm rounded-full text-white text-[9px] font-extrabold uppercase tracking-widest flex items-center">
+                ${item.type === 'found' ? 'Found' : 'Lost'}
+              </span>
+            </div>
+          </div>
+
+          <!-- Photos Slider -->
+          <div class="relative h-[260px] bg-slate-200 w-full overflow-hidden">
+            <img id="detail-carousel-img" src="${photos[currentPhotoIndex]}" class="w-full h-full object-cover" />
+            
+            ${photos.length > 1 ? `
+              <button onclick="slidePhoto(${JSON.stringify(photos)}, -1)" class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/40 w-8 h-8 rounded-full flex items-center justify-center text-white text-xs z-10 btn-bounce">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button onclick="slidePhoto(${JSON.stringify(photos)}, 1)" class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/40 w-8 h-8 rounded-full flex items-center justify-center text-white text-xs z-10 btn-bounce">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- Body Card Content -->
+          <div class="px-5 py-6">
+            <div class="flex justify-between items-start gap-4 mb-3">
+              <h1 class="text-xl font-black text-slate-800 leading-tight">${item.title}</h1>
+              <span class="text-[10px] font-bold text-slate-400 shrink-0 mt-1">${timeAgo(item.date)}</span>
+            </div>
+
+            <!-- Badges -->
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="bg-slate-100 text-slate-600 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">${item.category}</span>
+              ${item.urgent ? '<span class="bg-red-500 text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1"><i class="fa-solid fa-fire"></i> Urgent</span>' : ''}
+              ${item.reward > 0 ? `<span class="bg-amber-500 text-slate-900 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1"><i class="fa-solid fa-coins"></i> Tk ${item.reward} Reward</span>` : ''}
+            </div>
+
+            <!-- Location & Hub point details -->
+            <div class="bg-white border border-slate-100 rounded-2xl p-4 flex gap-4 items-center mb-5 shadow-sm">
+              <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="text-xs">
+                <h4 class="font-extrabold text-slate-700">${hubLabel}</h4>
+                <p class="text-gray-500 mt-0.5">${item.area} ${item.landmark ? `• ${item.landmark}` : ''}</p>
+              </div>
+            </div>
+
+            <!-- Description text box -->
+            <div class="mb-6">
+              <h3 class="font-bold text-slate-700 text-xs uppercase tracking-wider mb-2">Description</h3>
+              <p class="text-xs text-gray-600 leading-relaxed font-medium bg-white/60 border border-slate-200/40 p-4 rounded-2xl">${item.description}</p>
+            </div>
+
+            <!-- Similarity Matching Recommendations section -->
+            ${matchesSuggestions.length > 0 ? `
+              <div class="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-4 mb-6">
+                <h4 class="text-xs font-bold text-emerald-800 flex items-center gap-1.5 mb-3">
+                  <i class="fa-solid fa-wand-magic-sparkles text-emerald-500"></i> Auto-Match Alerts Found!
+                </h4>
+                
+                <div class="flex flex-col gap-2.5">
+                  ${matchesSuggestions.map(sItem => `
+                    <div onclick="window.location.hash='#item/${sItem.id}'" class="p-3 bg-white hover:bg-emerald-50/50 rounded-xl border border-slate-100 flex items-center justify-between transition cursor-pointer">
+                      <div class="flex items-center gap-2">
+                        <span class="text-base">${sItem.type === 'found' ? '💚' : '💔'}</span>
+                        <div class="text-[11px]">
+                          <p class="font-bold text-slate-700 truncate max-w-[170px]">${sItem.title}</p>
+                          <p class="text-[9px] text-gray-400 font-medium">${sItem.area} • Score ${sItem.matchScore}</p>
+                        </div>
+                      </div>
+                      <span class="text-[10px] text-emerald-600 font-bold flex items-center gap-0.5">
+                        Inspect <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                      </span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Poster profile metadata -->
+            <div class="bg-white border border-slate-100 rounded-2xl p-4 flex justify-between items-center shadow-sm">
+              <div class="flex items-center gap-3">
+                <img src="${poster ? poster.avatar : 'https://picsum.photos/100'}" class="w-12 h-12 rounded-xl object-cover border" />
+                <div class="text-xs">
+                  <h4 class="font-bold text-slate-800">${poster ? poster.name : 'Anonymous'}</h4>
+                  <p class="text-[10px] text-gray-400 mt-0.5 font-medium">${poster ? poster.area : 'Dhaka'}</p>
+                </div>
+              </div>
+              
+              <div class="text-right">
+                <span class="text-[10px] font-bold text-slate-400 block uppercase">Karma Points</span>
+                <span class="text-emerald-500 font-extrabold text-sm"><i class="fa-solid fa-award"></i> ${poster ? poster.karma : 0} KP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Action Drawer -->
+          <div class="absolute bottom-6 left-5 right-5 z-20">
+            ${isOwner ? `
+              <button disabled class="w-full py-4 bg-slate-200 text-slate-500 rounded-2xl font-bold text-xs uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 cursor-not-allowed">
+                <i class="fa-solid fa-box"></i> Your Listing
+              </button>
+            ` : `
+              <button onclick="initiateMatchFlow('${item.id}')" class="w-full py-4 ${item.type === 'lost' ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-red-500 hover:bg-red-600'} text-white rounded-2xl font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition btn-bounce flex items-center justify-center gap-2">
+                ${item.type === 'lost' ? '<i class="fa-solid fa-circle-check"></i> I Found This' : '<i class="fa-solid fa-user-check"></i> This is Mine'}
+              </button>
+            `}
+          </div>
+        </div>
+
+        <!-- Custom Social Flyer share Modal -->
+        <div id="flyer-share-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center px-6 hidden">
+          <div class="w-full max-w-[370px] bg-slate-950 text-white rounded-3xl p-5 border border-white/10 flex flex-col gap-4 relative animate-scale-in">
+            <button onclick="closeShareFlyerModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <h3 class="font-extrabold text-sm text-center text-emerald-400">Gen Viral Share Card</h3>
+            <p class="text-[10px] text-gray-400 text-center -mt-2">Download this flyer poster & share to Dhaka Facebook/WhatsApp groups.</p>
+            
+            <!-- Canvas target graphic container preview -->
+            <div class="bg-gradient-to-tr from-slate-900 to-emerald-950 border border-emerald-500/30 rounded-2xl p-4 flex flex-col items-center gap-3 relative shadow-inner overflow-hidden">
+              <div class="absolute -top-10 -left-10 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl"></div>
+              
+              <span class="text-[10px] font-black tracking-widest text-emerald-400 uppercase border border-emerald-500/40 px-2 py-0.5 rounded">
+                KHUJE PAO - DHAKA HELPDESK
+              </span>
+              
+              <h2 class="text-lg font-black text-center text-white line-clamp-1 mt-1">${item.title}</h2>
+              
+              <div class="h-32 w-44 bg-slate-800 rounded-xl overflow-hidden mt-1 border border-white/10">
+                <img src="${photos[0]}" class="w-full h-full object-cover" />
+              </div>
+              
+              <div class="text-center text-[10px] text-gray-300 mt-1.5 flex flex-col gap-0.5 font-medium">
+                <p class="text-amber-400 font-extrabold uppercase">${item.type === 'lost' ? '💔 Lost Item Report' : '💚 Found Item Report'}</p>
+                <p>Location: ${item.area} ${item.landmark ? `(${item.landmark})` : ''}</p>
+                ${item.reward > 0 ? `<p class="text-amber-500 font-bold">Reward Offered: Tk ${item.reward}</p>` : ''}
+              </div>
+
+              <!-- Real QR Code rendering -->
+              <div class="p-1 bg-white rounded-lg mt-1 w-20 h-20 flex items-center justify-center">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=${encodeURIComponent(window.location.origin + window.location.pathname + '#item/' + item.id)}" class="w-full h-full object-contain" />
+              </div>
+              <span class="text-[8px] text-gray-400 font-semibold uppercase tracking-wider -mt-1">Scan to check claim</span>
+            </div>
+
+            <!-- Canvas Element (hidden) for actual rendering and downloading -->
+            <canvas id="export-flyer-canvas" class="hidden" width="600" height="900"></canvas>
+
+            <button onclick="downloadFlyerImage('${item.id}')" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold btn-bounce transition flex items-center justify-center gap-1.5 shadow-md shadow-emerald-950">
+              <i class="fa-solid fa-circle-down"></i> Save Image Poster (PNG)
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function slidePhoto(photos, direction) {
+      currentPhotoIndex = (currentPhotoIndex + direction + photos.length) % photos.length;
+      const img = document.getElementById('detail-carousel-img');
+      if (img) img.src = photos[currentPhotoIndex];
+    }
+
+    function openShareFlyerModal() {
+      document.getElementById('flyer-share-modal').classList.remove('hidden');
+    }
+
+    function closeShareFlyerModal() {
+      document.getElementById('flyer-share-modal').classList.add('hidden');
+    }
+
+    // Canvas Flyer Generation Code
+    function downloadFlyerImage(itemId) {
+      const items = getDB('items') || [];
+      const item = items.find(i => i.id === itemId);
+      if (!item) return;
+
+      const canvas = document.getElementById('export-flyer-canvas');
+      const ctx = canvas.getContext('2d');
+      const hub = DHAKA_HUBS.find(h => h.id === item.hubId);
+      const hubText = hub && hub.id !== 'hub_none' ? hub.name : item.area;
+
+      // 1. Draw Background Gradient
+      const grad = ctx.createLinearGradient(0, 0, 600, 900);
+      grad.addColorStop(0, '#022c22'); // emerald-950
+      grad.addColorStop(0.5, '#064e3b'); // emerald-900
+      grad.addColorStop(1, '#0f172a'); // slate-900
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 600, 900);
+
+      // Decorator shapes
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.05)';
+      ctx.beginPath();
+      ctx.arc(100, 100, 250, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 2. Draw Header Logo Banner
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.4)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(50, 50, 500, 60);
+
+      ctx.fillStyle = '#34d399'; // emerald-400
+      ctx.font = 'bold 20px Outfit, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('KHUJE PAO - DHAKA HELPDESK', 300, 80);
+
+      // 3. Draw Title Text
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 36px Outfit, sans-serif';
+      ctx.fillText(item.title, 300, 180);
+
+      // 4. Draw Type Badge
+      const badgeY = 240;
+      ctx.fillStyle = item.type === 'lost' ? '#ef4444' : '#10b981';
+      ctx.beginPath();
+      ctx.roundRect(200, badgeY, 200, 44, 22);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px Outfit, sans-serif';
+      ctx.fillText(item.type === 'lost' ? '💔 LOST REPORT' : '💚 FOUND REPORT', 300, badgeY + 22);
+
+      // 5. Draw Info Boxes
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.beginPath();
+      ctx.roundRect(60, 320, 480, 240, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '16px Outfit, sans-serif';
+      
+      let lineY = 360;
+      ctx.fillText(`Category: ${item.category}`, 90, lineY);
+      lineY += 40;
+      ctx.fillText(`Hub/Location: ${hubText}`, 90, lineY);
+      lineY += 40;
+      ctx.fillText(`Area Zone: ${item.area}`, 90, lineY);
+      lineY += 40;
+      if (item.reward > 0) {
+        ctx.fillStyle = '#f59e0b';
+        ctx.font = 'bold 18px Outfit, sans-serif';
+        ctx.fillText(`Offered Incentive: Tk ${item.reward}`, 90, lineY);
+      } else {
+        ctx.fillText(`Reported Date: ${new Date(item.date).toLocaleDateString()}`, 90, lineY);
+      }
+
+      // 6. Draw scan and QR area
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '14px Outfit, sans-serif';
+      ctx.fillText('Scan to view details and contact reporter', 300, 830);
+
+      // Fetch and draw API QR image onto canvas safely
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(window.location.origin + window.location.pathname + '#item/' + item.id)}`;
+      const qrImg = new Image();
+      qrImg.crossOrigin = 'anonymous';
+      qrImg.onload = function() {
+        ctx.drawImage(qrImg, 225, 620, 150, 150);
+        triggerCanvasDownload(canvas, item.title);
+      };
+      qrImg.onerror = function() {
+        // Draw a simulated QR graphic on error
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(225, 620, 150, 150);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(245, 640, 110, 110);
+        triggerCanvasDownload(canvas, item.title);
+      };
+      qrImg.src = qrUrl;
+    }
+
+    function triggerCanvasDownload(canvas, title) {
+      const dataUrl = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.download = `KhujePao_Flyer_${title.replace(/\s+/g, '_')}.png`;
+      link.href = dataUrl;
+      link.click();
+      showToast('Image poster saved successfully!');
+      closeShareFlyerModal();
+    }
+
+
+    // 4. Match Flow View (#match/ID) – Chat & Proof
+    function renderMatch(matchId) {
+      const root = document.getElementById('app-content');
+      const matches = getDB('matches') || [];
+      const match = matches.find(m => m.id === matchId);
+
+      if (!match) {
+        root.innerHTML = `<div class="p-8 text-center"><p class="text-sm text-gray-500">Match not found.</p></div>`;
+        return;
+      }
+
+      const user = getCurrentUser();
+      const otherUserId = match.users.find(id => id !== user.id);
+      const otherUser = getDB('users').find(u => u.id === otherUserId);
+      const items = getDB('items') || [];
+      
+      const lostItem = items.find(i => i.id === match.lostItemId);
+      const foundItem = items.find(i => i.id === match.foundItemId);
+
+      const isOwner = lostItem && lostItem.userId === user.id;
+      const isFinder = !isOwner;
+
+      const statuses = ['pending', 'proof_requested', 'proof_shared', 'proof_accepted', 'returned'];
+      const statusLabels = {
+        'pending': 'Claim Pending',
+        'proof_requested': 'Proof Requested',
+        'proof_shared': 'Proof Uploaded',
+        'proof_accepted': 'Proof Accepted',
+        'returned': 'Returned & Closed'
+      };
+
+      const currIdx = statuses.indexOf(match.status);
+      const allMessages = getDB('messages') || [];
+      const matchMessages = allMessages.filter(m => m.matchId === matchId).sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+
+      const safePoints = [
+        'Gulshan 1 Police Box Box Checkpoint',
+        'Dhanmondi 27 Cafe / Lake Patrol Station',
+        'Uttara Sector 3 Police Patrol Stand',
+        'Mirpur 10 Metro Station Exit 2',
+        'Bashundhara City Level 1 Info Desk'
+      ];
+
+      root.innerHTML = `
+        <div class="relative h-full flex flex-col justify-between pb-2">
+          
+          <!-- Sticky Header Area -->
+          <div class="bg-white border-b border-gray-100 p-4 shadow-sm shrink-0 z-20">
+            <div class="flex items-center gap-3">
+              <button onclick="window.location.hash='#myitems'" class="text-slate-700 hover:text-slate-900 transition">
+                <i class="fa-solid fa-arrow-left text-lg"></i>
+              </button>
+              <div class="flex items-center gap-2">
+                <img src="${otherUser ? otherUser.avatar : 'https://picsum.photos/100'}" class="w-10 h-10 rounded-full object-cover border" />
+                <div>
+                  <h2 class="font-bold text-slate-800 text-xs">${otherUser ? otherUser.name : 'Member'}</h2>
+                  <p class="text-[9px] text-gray-400 font-semibold uppercase tracking-wider">${isFinder ? 'Owner Interaction' : 'Finder Interaction'}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline Tracker Bar -->
+            <div class="mt-4 flex justify-between items-center text-[8px] font-bold text-gray-400 relative px-2">
+              <div class="absolute top-[5px] left-4 right-4 h-[2px] bg-slate-200 -z-10"></div>
+              <div class="absolute top-[5px] left-4 h-[2px] bg-emerald-500 -z-10 transition-all duration-500" style="width: ${Math.max(0, (currIdx / (statuses.length - 1)) * 90)}%"></div>
+              
+              ${statuses.map((st, idx) => {
+                const isActive = idx <= currIdx;
+                const isCurrent = idx === currIdx;
+                let colorClass = isActive ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-gray-400';
+                if (isCurrent) colorClass = 'bg-emerald-500 text-white ring-4 ring-emerald-100 animate-pulse';
+
+                return `
+                  <div class="flex flex-col items-center gap-1">
+                    <span class="w-3.5 h-3.5 rounded-full flex items-center justify-center ${colorClass} text-[7px] font-bold z-10">
+                      ${idx + 1}
+                    </span>
+                    <span class="${isCurrent ? 'text-emerald-600 font-extrabold' : 'text-gray-400 font-medium'}">${statusLabels[st].split(' ')[0]}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Mid Comparison & Conversation Scroll Area -->
+          <div class="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-4">
+            
+            <!-- Cards Side-by-side comparison collapsed panel -->
+            <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3 flex flex-col gap-2 shadow-sm">
+              <div class="flex justify-between items-center text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                <span>Claims Comparison</span>
+                <span class="text-amber-500"><i class="fa-solid fa-scale-balanced"></i> Status: ${statusLabels[match.status]}</span>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-3.5 mt-1 text-[11px]">
+                <div class="bg-white p-2.5 rounded-xl border border-slate-100 relative">
+                  <span class="absolute top-1 right-1 text-[8px] bg-red-50 text-red-500 font-bold px-1 rounded">Lost</span>
+                  <h4 class="font-extrabold text-slate-700 truncate">${lostItem ? lostItem.title : 'Unlinked Lost Post'}</h4>
+                  <p class="text-gray-400 mt-0.5"><i class="fa-solid fa-location-dot"></i> ${lostItem ? lostItem.area : 'Unknown'}</p>
+                </div>
+                <div class="bg-white p-2.5 rounded-xl border border-slate-100 relative">
+                  <span class="absolute top-1 right-1 text-[8px] bg-emerald-50 text-emerald-500 font-bold px-1 rounded">Found</span>
+                  <h4 class="font-extrabold text-slate-700 truncate">${foundItem ? foundItem.title : 'No Linked Listing'}</h4>
+                  <p class="text-gray-400 mt-0.5"><i class="fa-solid fa-location-dot"></i> ${foundItem ? foundItem.area : 'Unknown'}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Proof Image Showroom if Shared -->
+            ${match.status === 'proof_shared' || currIdx >= 2 ? `
+              <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col gap-2 text-xs">
+                <span class="font-bold text-amber-800 uppercase tracking-wider text-[10px]"><i class="fa-solid fa-shield-halved"></i> Security Verification Proof</span>
+                <div class="relative h-40 bg-slate-200 rounded-xl overflow-hidden mt-1 border border-amber-200/50">
+                  <img src="${match.proofImage || 'https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=600&q=80'}" class="w-full h-full object-cover" />
+                </div>
+                ${lostItem && lostItem.secretCode ? `
+                  <div class="mt-2 p-3 bg-white/70 rounded-xl border border-amber-200/40 text-[11px] leading-relaxed">
+                    <strong class="text-amber-900 block mb-0.5">Owner Security Hint:</strong>
+                    <span class="text-slate-600 font-medium">${lostItem.secretCode}</span>
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+
+            <!-- Safe Meeting Points Box if Approved -->
+            ${match.status === 'proof_accepted' ? `
+              <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col gap-3 text-xs">
+                <span class="font-bold text-emerald-800 uppercase tracking-wider text-[10px]"><i class="fa-solid fa-handshake-angle"></i> Safe Exchange Protocol</span>
+                <p class="text-[11px] text-emerald-700 font-medium">Meet only at public, security-controlled places. We recommend police boxes around Dhaka:</p>
+                
+                <div class="flex flex-col gap-1.5 font-bold text-slate-700 text-[11px]">
+                  ${safePoints.map(point => `
+                    <div class="p-2 bg-white/80 border border-emerald-100 rounded-lg flex items-center gap-2">
+                      <i class="fa-solid fa-circle-check text-emerald-500"></i> ${point}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Action Controls Container -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm flex flex-col gap-3 shrink-0">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Available Interactions</span>
+              
+              <!-- Finder Controls -->
+              ${isFinder && match.status === 'pending' ? `
+                <button onclick="updateMatchStatus('${match.id}', 'proof_requested')" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold btn-bounce transition shadow-sm">
+                  Request Security Proof from Owner
+                </button>
+              ` : ''}
+
+              ${isFinder && match.status === 'proof_shared' ? `
+                <div class="flex gap-2">
+                  <button onclick="updateMatchStatus('${match.id}', 'proof_accepted')" class="flex-1 py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold btn-bounce transition shadow-sm">
+                    Accept Proof
+                  </button>
+                  <button onclick="updateMatchStatus('${match.id}', 'pending')" class="flex-1 py-3 bg-red-500 hover:bg-red-600 text-white rounded-xl text-xs font-bold btn-bounce transition shadow-sm">
+                    Reject Proof
+                  </button>
+                </div>
+              ` : ''}
+
+              <!-- Owner Controls -->
+              ${isOwner && match.status === 'proof_requested' ? `
+                <div class="flex flex-col gap-2">
+                  <p class="text-[10px] text-gray-500">The finder has requested proof of ownership. Upload a photo or description matching the secret code hint.</p>
+                  <label class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white text-center rounded-xl text-xs font-bold cursor-pointer btn-bounce transition shadow-sm">
+                    Upload Proof Image
+                    <input type="file" accept="image/*" class="hidden" onchange="uploadProofImage('${match.id}', event)" />
+                  </label>
+                </div>
+              ` : ''}
+
+              <!-- Both Mark returned controls -->
+              ${match.status === 'proof_accepted' ? `
+                <div class="flex flex-col gap-2">
+                  <p class="text-[10px] text-emerald-800 font-medium">Both parties must mark the item as returned once the handoff is complete to close this ticket and collect karma.</p>
+                  
+                  <button onclick="confirmReturnHandoff('${match.id}')" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold btn-bounce transition shadow-sm flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-circle-check"></i>
+                    ${match.returnConfirms[user.id] ? 'Waiting for Other Party...' : 'Mark as Returned'}
+                  </button>
+                </div>
+              ` : ''}
+
+              <!-- If Closed -->
+              ${match.status === 'returned' ? `
+                <div class="p-3 bg-slate-50 border border-slate-100 rounded-xl text-center text-xs font-bold text-slate-500 flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i> Item Successfully Handed Back! Case Closed.
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Chat Area Messages Panel -->
+            <div class="flex flex-col gap-3 mt-4" id="chat-messages-box">
+              ${matchMessages.length === 0 ? `
+                <p class="text-center text-[10px] text-gray-400">No chat history. Send a message to connect!</p>
+              ` : matchMessages.map(msg => {
+                const isMe = msg.senderId === user.id;
+                const bubbleAlign = isMe ? 'self-end bg-emerald-500 text-white rounded-tr-none' : 'self-start bg-slate-100 text-slate-700 rounded-tl-none';
+                
+                return `
+                  <div class="flex flex-col max-w-[80%] ${isMe ? 'self-end' : 'self-start'} gap-1">
+                    <div class="p-3 rounded-2xl text-xs leading-relaxed shadow-sm font-medium ${bubbleAlign}">
+                      ${msg.text}
+                      ${msg.proofAttached ? `
+                        <div class="mt-2 border border-slate-200/50 rounded-xl overflow-hidden h-28 bg-slate-100">
+                          <img src="${match.proofImage || 'https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=600&q=80'}" class="w-full h-full object-cover" />
+                        </div>
+                      ` : ''}
+                    </div>
+                    <span class="text-[8px] text-gray-400 font-semibold uppercase tracking-wider self-end px-1">${new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+          </div>
+
+          <!-- Bottom Chat Message input bar -->
+          <div class="bg-white border-t border-slate-100 p-3 shadow-md shrink-0 flex items-center gap-2 rounded-b-[28px] z-30">
+            <input type="text" id="chat-input" placeholder="Type verified Dhaka meetup points..." 
+              class="flex-1 px-4 py-3 bg-slate-100 border border-transparent rounded-full text-xs focus:bg-white focus:border-emerald-500 focus:outline-none"
+              onkeypress="handleChatSubmit(event, '${match.id}')"
+            />
+            <button onclick="sendChatMessage('${match.id}')" class="w-10 h-10 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full flex items-center justify-center text-sm btn-bounce transition shadow-sm shrink-0">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+            <button onclick="simulateOtherPartyReply('${match.id}')" title="Simulate reply for prototype demo" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 text-slate-500 rounded-full flex items-center justify-center text-xs shrink-0" >
+              <i class="fa-solid fa-robot"></i>
+            </button>
+          </div>
+
+        </div>
+      `;
+
+      // Auto scroll chat to bottom
+      const chatBox = document.getElementById('chat-messages-box');
+      if (chatBox) {
+        setTimeout(() => {
+          const contentArea = chatBox.closest('.flex-1');
+          if (contentArea) contentArea.scrollTop = contentArea.scrollHeight;
+        }, 100);
+      }
+    }
+
+    function updateMatchStatus(matchId, newStatus) {
+      const matches = getDB('matches') || [];
+      const idx = matches.findIndex(m => m.id === matchId);
+      
+      if (idx !== -1) {
+        matches[idx].status = newStatus;
+        saveDB('matches', matches);
+        
+        const user = getCurrentUser();
+        const otherUserId = matches[idx].users.find(id => id !== user.id);
+        const notifications = getDB('notifications') || [];
+        
+        let text = `Match status updated to: ${newStatus}`;
+        if (newStatus === 'proof_requested') text = `Finder requested security verification proof for matches.`;
+        if (newStatus === 'proof_accepted') text = `Proof accepted! Meet securely at predefined police box locations.`;
+
+        notifications.push({
+          id: 'notif_' + Date.now(),
+          userId: otherUserId,
+          text: text,
+          link: `#match/${matchId}`,
+          read: false,
+          timestamp: new Date().toISOString()
+        });
+        saveDB('notifications', notifications);
+
+        showToast(`Case status updated: ${newStatus.replace('_', ' ')}`);
+        renderMatch(matchId);
+      }
+    }
+
+    function uploadProofImage(matchId, event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const matches = getDB('matches') || [];
+        const idx = matches.findIndex(m => m.id === matchId);
+        
+        if (idx !== -1) {
+          matches[idx].status = 'proof_shared';
+          matches[idx].proofImage = e.target.result;
+          saveDB('matches', matches);
+
+          const user = getCurrentUser();
+          const messages = getDB('messages') || [];
+          messages.push({
+            id: 'msg_' + Date.now(),
+            matchId: matchId,
+            senderId: user.id,
+            text: 'I have uploaded my proof image. Please review.',
+            timestamp: new Date().toISOString(),
+            proofAttached: true
+          });
+          saveDB('messages', messages);
+
+          const otherUserId = matches[idx].users.find(id => id !== user.id);
+          const notifications = getDB('notifications') || [];
+          notifications.push({
+            id: 'notif_' + Date.now(),
+            userId: otherUserId,
+            text: `Proof of ownership uploaded. Check now.`,
+            link: `#match/${matchId}`,
+            read: false,
+            timestamp: new Date().toISOString()
+          });
+          saveDB('notifications', notifications);
+
+          showToast('Ownership proof shared! Waiting for validation.');
+          renderMatch(matchId);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function confirmReturnHandoff(matchId) {
+      const matches = getDB('matches') || [];
+      const matchIdx = matches.findIndex(m => m.id === matchId);
+      if (matchIdx === -1) return;
+
+      const match = matches[matchIdx];
+      const user = getCurrentUser();
+      
+      match.returnConfirms[user.id] = true;
+      
+      const otherUserId = match.users.find(id => id !== user.id);
+      const bothConfirmed = match.returnConfirms[user.id] && match.returnConfirms[otherUserId];
+
+      if (bothConfirmed) {
+        match.status = 'returned';
+        
+        const items = getDB('items') || [];
+        const lostIdx = items.findIndex(i => i.id === match.lostItemId);
+        const foundIdx = items.findIndex(i => i.id === match.foundItemId);
+        
+        if (lostIdx !== -1) items[lostIdx].status = 'returned';
+        if (foundIdx !== -1) items[foundIdx].status = 'returned';
+        saveDB('items', items);
+
+        // Adjust Karma Points (+10 for Finder, +5 for Owner)
+        const lostItem = items.find(i => i.id === match.lostItemId);
+        const users = getDB('users') || [];
+        
+        users.forEach((u, index) => {
+          if (u.id === match.lostItemId) {
+            users[index].karma += 5;
+            if (u.id === user.id) showToast('Handoff confirmed! +5 Karma KP earned.');
+          } else if (match.users.includes(u.id)) {
+            users[index].karma += 10;
+            if (lostItem && lostItem.reward > 0) {
+              if (u.id === otherUserId) {
+                users[index].rewards += parseFloat(lostItem.reward);
+              } else if (u.id === user.id) {
+                user.rewards += parseFloat(lostItem.reward);
+                showToast(`Incentive collected! +Tk ${lostItem.reward} reward added!`);
+              }
+            }
+            if (u.id === user.id) showToast('Success! Item returned. +10 Karma KP earned.');
+          }
+        });
+        saveDB('users', users);
+
+        const notifications = getDB('notifications') || [];
+        notifications.push({
+          id: 'notif_' + Date.now(),
+          userId: otherUserId,
+          text: `Success! Item handoff confirmed. Case completed.`,
+          link: `#match/${matchId}`,
+          read: false,
+          timestamp: new Date().toISOString()
+        });
+        saveDB('notifications', notifications);
+
+      } else {
+        showToast('Confirmation registered. Awaiting counterparty.');
+        
+        const notifications = getDB('notifications') || [];
+        notifications.push({
+          id: 'notif_' + Date.now(),
+          userId: otherUserId,
+          text: `${user.name} marked the item as returned. Please verify handoff.`,
+          link: `#match/${matchId}`,
+          read: false,
+          timestamp: new Date().toISOString()
+        });
+        saveDB('notifications', notifications);
+      }
+
+      matches[matchIdx] = match;
+      saveDB('matches', matches);
+      renderMatch(matchId);
+    }
+
+    function handleChatSubmit(e, matchId) {
+      if (e.key === 'Enter') {
+        sendChatMessage(matchId);
+      }
+    }
+
+    function sendChatMessage(matchId) {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const user = getCurrentUser();
+      const messages = getDB('messages') || [];
+
+      messages.push({
+        id: 'msg_' + Date.now(),
+        matchId: matchId,
+        senderId: user.id,
+        text: text,
+        timestamp: new Date().toISOString()
+      });
+      saveDB('messages', messages);
+
+      input.value = '';
+      renderMatch(matchId);
+    }
+
+    function simulateOtherPartyReply(matchId) {
+      const matches = getDB('matches') || [];
+      const match = matches.find(m => m.id === matchId);
+      if (!match) return;
+
+      const user = getCurrentUser();
+      const otherUserId = match.users.find(id => id !== user.id);
+      const otherUser = getDB('users').find(u => u.id === otherUserId);
+      const messages = getDB('messages') || [];
+
+      const replies = [
+        "Yes, let's meet at Gulshan 1 Police Box tomorrow afternoon. Would 4 PM work?",
+        "Thank you so much! Please review the details carefully.",
+        "Sure, I will upload the proof photo in a minute.",
+        "Excellent! Let's make Dhaka safer together.",
+        "I'm at the police box checkpoint right now. Let me know when you arrive."
+      ];
+      const randomReply = replies[Math.floor(Math.random() * replies.length)];
+
+      messages.push({
+        id: 'msg_' + Date.now(),
+        matchId: matchId,
+        senderId: otherUserId,
+        text: `[Prototype Demo] ${randomReply}`,
+        timestamp: new Date().toISOString()
+      });
+      saveDB('messages', messages);
+
+      const notifications = getDB('notifications') || [];
+      notifications.push({
+        id: 'notif_' + Date.now(),
+        userId: user.id,
+        text: `New message received from ${otherUser.name}`,
+        link: `#match/${matchId}`,
+        read: false,
+        timestamp: new Date().toISOString()
+      });
+      saveDB('notifications', notifications);
+
+      showToast(`Reply simulated from ${otherUser.name}`);
+      renderMatch(matchId);
+    }
+
+    function initiateMatchFlow(targetItemId) {
+      const items = getDB('items') || [];
+      const matches = getDB('matches') || [];
+      const user = getCurrentUser();
+      const targetItem = items.find(i => i.id === targetItemId);
+
+      if (!targetItem) return;
+
+      const existing = matches.find(m => 
+        (m.lostItemId === targetItemId || m.foundItemId === targetItemId) &&
+        m.users.includes(user.id)
+      );
+
+      if (existing) {
+        showToast('Opening existing match conversation...', 'info');
+        window.location.hash = `#match/${existing.id}`;
+        return;
+      }
+
+      const isLostReport = targetItem.type === 'lost';
+      const ownerId = isLostReport ? targetItem.userId : user.id;
+      const finderId = isLostReport ? user.id : targetItem.userId;
+
+      const myActiveItems = items.filter(i => i.userId === user.id && i.status === 'active' && i.type !== targetItem.type);
+
+      if (myActiveItems.length > 0) {
+        const pickerModal = document.createElement('div');
+        pickerModal.className = 'fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-end justify-center px-4 pb-8';
+        pickerModal.id = 'match-picker-modal';
+        pickerModal.innerHTML = `
+          <div class="w-full max-w-[390px] bg-white rounded-3xl p-6 flex flex-col gap-4 animate-slide-up">
+            <h3 class="font-bold text-slate-800 text-sm">Select Your Matching Item</h3>
+            <p class="text-xs text-gray-500">Connect this case to one of your listings to keep track easily.</p>
+            
+            <div class="flex flex-col gap-2.5 max-h-48 overflow-y-auto">
+              ${myActiveItems.map(item => `
+                <button onclick="createConnectedMatch('${targetItem.id}', '${item.id}', '${ownerId}', '${finderId}')" class="w-full text-left p-3.5 bg-slate-50 hover:bg-emerald-50 rounded-xl border border-slate-100 hover:border-emerald-200 transition text-xs font-bold text-slate-700 flex justify-between items-center">
+                  <span>${item.title}</span>
+                  <i class="fa-solid fa-chevron-right text-emerald-500"></i>
+                </button>
+              `).join('')}
+            </div>
+
+            <button onclick="createConnectedMatch('${targetItem.id}', null, '${ownerId}', '${finderId}')" class="w-full py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
+              Create Match Without Linking
+            </button>
+
+            <button onclick="document.getElementById('match-picker-modal').remove()" class="w-full py-3.5 bg-red-50 hover:bg-red-100 text-red-500 text-xs font-bold rounded-xl transition">
+              Cancel
+            </button>
+          </div>
+        `;
+        document.getElementById('app-content').appendChild(pickerModal);
+      } else {
+        createConnectedMatch(targetItem.id, null, ownerId, finderId);
+      }
+    }
+
+    function createConnectedMatch(targetId, myItemId, ownerId, finderId) {
+      const items = getDB('items') || [];
+      const targetItem = items.find(i => i.id === targetId);
+      
+      const lostId = targetItem.type === 'lost' ? targetId : myItemId;
+      const foundId = targetItem.type === 'found' ? targetId : myItemId;
+
+      const newMatchId = 'match_' + Date.now();
+      const matches = getDB('matches') || [];
+      
+      const newMatch = {
+        id: newMatchId,
+        lostItemId: lostId,
+        foundItemId: foundId,
+        status: 'pending',
+        proofImage: '',
+        createdAt: new Date().toISOString(),
+        users: [ownerId, finderId],
+        returnConfirms: {}
+      };
+      
+      newMatch.returnConfirms[ownerId] = false;
+      newMatch.returnConfirms[finderId] = false;
+
+      matches.push(newMatch);
+      saveDB('matches', matches);
+
+      const user = getCurrentUser();
+      const messages = getDB('messages') || [];
+      
+      let initText = `Hello! I would like to verify if this ${targetItem.title} corresponds to my case. Let's exchange info.`;
+      if (user.id === finderId) {
+        initText = `Hello! I found an item matching your description. Let's verify details here.`;
+      }
+
+      messages.push({
+        id: 'msg_' + Date.now(),
+        matchId: newMatchId,
+        senderId: user.id,
+        text: initText,
+        timestamp: new Date().toISOString()
+      });
+      saveDB('messages', messages);
+
+      if (lostId) {
+        const itemIdx = items.findIndex(i => i.id === lostId);
+        if (itemIdx !== -1) items[itemIdx].status = 'matched';
+      }
+      if (foundId) {
+        const itemIdx = items.findIndex(i => i.id === foundId);
+        if (itemIdx !== -1) items[itemIdx].status = 'matched';
+      }
+      saveDB('items', items);
+
+      const notifications = getDB('notifications') || [];
+      notifications.push({
+        id: 'notif_' + Date.now(),
+        userId: targetItem.userId,
+        text: `New match claim initiated for: ${targetItem.title}`,
+        link: `#match/${newMatchId}`,
+        read: false,
+        timestamp: new Date().toISOString()
+      });
+      saveDB('notifications', notifications);
+
+      const modal = document.getElementById('match-picker-modal');
+      if (modal) modal.remove();
+
+      showToast('Match initiated! Starting verification chat.');
+      window.location.hash = `#match/${newMatchId}`;
+    }
+
+
+    // 5. My Items View (#myitems)
+    function renderMyItems() {
+      const root = document.getElementById('app-content');
+      const items = getDB('items') || [];
+      const user = getCurrentUser();
+
+      const myItems = items.filter(i => i.userId === user.id && i.status !== 'deleted');
+      const matches = getDB('matches') || [];
+
+      root.innerHTML = `
+        <div class="px-5 py-6">
+          <h1 class="text-xl font-bold text-slate-800 mb-2">My Listings</h1>
+          <p class="text-xs text-gray-500 mb-6">Track and manage items you reported to Khuje Pao.</p>
+
+          <div class="flex flex-col gap-4">
+            ${myItems.length === 0 ? `
+              <div class="py-16 text-center flex flex-col items-center justify-center">
+                <span class="text-5xl mb-4">📂</span>
+                <h3 class="text-sm font-bold text-slate-700">No reported items</h3>
+                <p class="text-xs text-gray-400 mt-1 max-w-xs px-8">Start by reporting items you found or lost around Dhaka.</p>
+                <a href="#post" class="mt-4 px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold transition shadow-sm">Post an Item</a>
+              </div>
+            ` : myItems.map(item => {
+              const relatedMatch = matches.find(m => 
+                (m.lostItemId === item.id || m.foundItemId === item.id) &&
+                m.status !== 'returned'
+              );
+
+              let badgeColor = 'bg-emerald-100 text-emerald-700';
+              let statusLabel = 'Active';
+              
+              if (item.status === 'matched') {
+                badgeColor = 'bg-amber-100 text-amber-700';
+                statusLabel = 'Match Found';
+              } else if (item.status === 'returned') {
+                badgeColor = 'bg-slate-100 text-slate-700';
+                statusLabel = 'Returned';
+              }
+
+              return `
+                <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm relative hover:shadow-md transition">
+                  <div class="flex gap-3 items-center">
+                    <img src="${item.photos.length > 0 ? item.photos[0] : 'https://picsum.photos/100'}" class="w-12 h-12 rounded-xl object-cover" />
+                    <div class="flex-1 text-xs">
+                      <div class="flex justify-between items-start">
+                        <h3 class="font-bold text-slate-800 line-clamp-1 pr-2">${item.title}</h3>
+                        <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full ${badgeColor}">${statusLabel}</span>
+                      </div>
+                      <p class="text-gray-400 mt-0.5">${item.area} • ${timeAgo(item.date)}</p>
+                    </div>
+                  </div>
+
+                  <div class="border-t border-slate-50 mt-3 pt-3 flex justify-between items-center text-xs">
+                    <button onclick="window.location.hash='#item/${item.id}'" class="text-slate-600 hover:text-slate-800 font-bold">
+                      View Listing
+                    </button>
+                    
+                    <div class="flex gap-2">
+                      ${relatedMatch ? `
+                        <a href="#match/${relatedMatch.id}" class="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-[10px] font-bold shadow-sm">
+                          Chat Match <i class="fa-solid fa-comments ml-1"></i>
+                        </a>
+                      ` : ''}
+                      
+                      <button onclick="deleteItemListing('${item.id}')" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-500 rounded-lg text-[10px] font-bold">
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function deleteItemListing(itemId) {
+      if (confirm('Are you sure you want to delete this listing?')) {
+        const items = getDB('items') || [];
+        const idx = items.findIndex(i => i.id === itemId);
+        if (idx !== -1) {
+          items[idx].status = 'deleted';
+          saveDB('items', items);
+          showToast('Listing removed.');
+          renderMyItems();
+        }
+      }
+    }
+
+
+    // 6. Profile View (#profile)
+    function renderProfile() {
+      const root = document.getElementById('app-content');
+      const user = getCurrentUser();
+
+      if (!user) {
+        renderAuthRedirect();
+        return;
+      }
+
+      const items = getDB('items') || [];
+      const myItemsCount = items.filter(i => i.userId === user.id && i.status !== 'deleted').length;
+
+      root.innerHTML = `
+        <div class="px-5 py-6">
+          <div class="flex justify-between items-center mb-6">
+            <h1 class="text-xl font-bold text-slate-800">My Profile</h1>
+            <button onclick="logoutCurrentUser()" class="text-red-500 hover:text-red-600 text-xs font-bold">Logout</button>
+          </div>
+
+          <!-- User Stats Showcase Card -->
+          <div class="bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-3xl p-6 text-white shadow-lg shadow-emerald-100/50 mb-6 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <img src="${user.avatar || 'https://picsum.photos/150'}" class="w-16 h-16 rounded-2xl object-cover border-2 border-white/50" />
+              <div>
+                <h2 class="text-lg font-black tracking-tight leading-none">${user.name}</h2>
+                <p class="text-[10px] text-emerald-100 mt-1 font-bold uppercase tracking-wider"><i class="fa-solid fa-location-dot"></i> ${user.area}, Dhaka</p>
+              </div>
+            </div>
+            
+            <div class="text-right">
+              <span class="text-[9px] text-emerald-100 font-extrabold uppercase tracking-widest block">Karma Level</span>
+              <span class="text-xl font-black flex items-center gap-1 justify-end"><i class="fa-solid fa-award"></i> ${user.karma} KP</span>
+            </div>
+          </div>
+
+          <!-- Good Samaritan Certificate & Leaderboard Integration Buttons -->
+          <div class="flex gap-2.5 mb-6">
+            <a href="#leaderboard" class="flex-1 py-3.5 bg-slate-150 hover:bg-slate-200 border border-slate-200 rounded-2xl text-center text-xs font-bold text-slate-700 btn-bounce flex items-center justify-center gap-1.5 transition">
+              🏆 Dhaka Leaderboard
+            </a>
+            <button onclick="openCertificateModal()" class="flex-1 py-3.5 bg-amber-500 hover:bg-amber-600 text-white rounded-2xl text-center text-xs font-bold btn-bounce flex items-center justify-center gap-1.5 transition shadow-sm shadow-amber-250">
+              🏅 Get Karma Award
+            </button>
+          </div>
+
+          <!-- Counter Grid Metrics -->
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm text-center">
+              <span class="text-2xl">📋</span>
+              <h3 class="font-extrabold text-slate-800 text-sm mt-1.5">${myItemsCount}</h3>
+              <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-0.5">Items Posted</p>
+            </div>
+            <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm text-center">
+              <span class="text-2xl">🪙</span>
+              <h3 class="font-extrabold text-amber-600 text-sm mt-1.5">Tk ${user.rewards || 0}</h3>
+              <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-0.5">Rewards Earned</p>
+            </div>
+          </div>
+
+          <!-- Profile Editing Form -->
+          <div class="bg-white border border-slate-100 rounded-3xl p-5 shadow-sm">
+            <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-4">Edit Profile Settings</h3>
+            
+            <div class="flex flex-col gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label class="text-[10px] font-bold text-slate-400 uppercase">Full Name</label>
+                <input type="text" id="edit-name" value="${user.name}" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs focus:border-emerald-500 focus:outline-none" />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label class="text-[10px] font-bold text-slate-400 uppercase">Home Area (Dhaka)</label>
+                <select id="edit-area" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs focus:border-emerald-500 focus:outline-none">
+                  ${DHAKA_AREAS.map(area => `<option value="${area}" ${user.area === area ? 'selected' : ''}>${area}</option>`).join('')}
+                </select>
+              </div>
+              
+              <button onclick="saveUserProfile()" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold btn-bounce transition shadow-sm mt-2">
+                Save Settings
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Good Samaritan Certificate Exporter Modal -->
+        <div id="certificate-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center px-6 hidden">
+          <div class="w-full max-w-[380px] bg-slate-950 text-white rounded-3xl p-5 border border-white/10 flex flex-col gap-4 relative animate-scale-in">
+            <button onclick="closeCertificateModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <h3 class="font-extrabold text-sm text-center text-amber-400">Dhaka Good Samaritan Award</h3>
+            <p class="text-[10px] text-gray-400 text-center -mt-2">Generate and share your civic contribution certificate.</p>
+            
+            <!-- Canvas target design preview -->
+            <div id="certificate-preview-box" class="bg-gradient-to-tr from-teal-900 via-slate-950 to-emerald-950 border-4 border-double border-amber-500/40 rounded-2xl p-5 flex flex-col items-center gap-3 relative shadow-inner text-center overflow-hidden">
+              <div class="absolute -top-10 -left-10 w-24 h-24 bg-amber-500/10 rounded-full blur-2xl"></div>
+              
+              <span class="text-[9px] font-black tracking-widest text-amber-400 uppercase">KHUJE PAO DHAKA</span>
+              
+              <div class="text-3xl my-1">🏆</div>
+              
+              <h2 class="text-sm font-bold text-amber-300">CERTIFICATE OF GOOD SAMARITAN</h2>
+              <p class="text-[8px] text-slate-400 -mt-1 font-semibold uppercase tracking-wider">CIVIC REPUTATION</p>
+              
+              <p class="text-[10px] text-gray-400 mt-2">This is proudly awarded to</p>
+              <h1 class="text-base font-extrabold text-white tracking-tight">${user.name}</h1>
+              
+              <p class="text-[9px] text-gray-300 px-4 leading-relaxed mt-1 font-medium">For demonstrating exceptional community helpfulness, assisting neighbors in retrieving lost belongings, and securing</p>
+              
+              <span class="text-xs font-black text-amber-400 tracking-wider bg-white/5 border border-amber-500/20 px-3 py-1 rounded-full mt-1.5 flex items-center gap-1">
+                <i class="fa-solid fa-award"></i> ${user.karma} Karma Points
+              </span>
+
+              <p class="text-[7px] text-gray-500 mt-3 font-semibold uppercase tracking-widest">Verified Dhaka Helpdesk • ${new Date().toLocaleDateString()}</p>
+            </div>
+
+            <!-- Canvas Element (hidden) for actual generation -->
+            <canvas id="export-cert-canvas" class="hidden" width="800" height="600"></canvas>
+
+            <button onclick="downloadCertificateImage()" class="w-full py-3.5 bg-amber-500 hover:bg-amber-600 text-slate-900 rounded-xl text-xs font-bold btn-bounce transition flex items-center justify-center gap-1.5 shadow-md shadow-amber-950">
+              <i class="fa-solid fa-circle-down"></i> Save Award Image (PNG)
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveUserProfile() {
+      const name = document.getElementById('edit-name').value.trim();
+      const area = document.getElementById('edit-area').value;
+
+      if (!name) {
+        showToast('Name cannot be left empty.', 'error');
+        return;
+      }
+
+      const user = getCurrentUser();
+      user.name = name;
+      user.area = area;
+
+      const users = getDB('users') || [];
+      const idx = users.findIndex(u => u.id === user.id);
+      if (idx !== -1) {
+        users[idx] = user;
+        saveDB('users', users);
+        showToast('Settings saved successfully!');
+        renderProfile();
+      }
+    }
+
+    function logoutCurrentUser() {
+      if (confirm('Logout from Khuje Pao?')) {
+        localStorage.removeItem('kp_current_user');
+        window.location.hash = '#profile';
+        router();
+      }
+    }
+
+    function openCertificateModal() {
+      document.getElementById('certificate-modal').classList.remove('hidden');
+    }
+
+    function closeCertificateModal() {
+      document.getElementById('certificate-modal').classList.add('hidden');
+    }
+
+    // Good Samaritan Certificate Generator (HTML Canvas Drawer)
+    function downloadCertificateImage() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const canvas = document.getElementById('export-cert-canvas');
+      const ctx = canvas.getContext('2d');
+
+      // 1. Background Gradient
+      const grad = ctx.createLinearGradient(0, 0, 800, 600);
+      grad.addColorStop(0, '#022c22'); // dark emerald-950
+      grad.addColorStop(0.5, '#064e3b'); // emerald-900
+      grad.addColorStop(1, '#0f172a'); // slate-900
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 800, 600);
+
+      // Gold Double Filigree Border
+      ctx.strokeStyle = '#f59e0b'; // amber-500
+      ctx.lineWidth = 4;
+      ctx.strokeRect(30, 30, 740, 540);
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.4)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(40, 40, 720, 520);
+
+      // 2. Logo Header
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = 'black 14px Outfit, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('KHUJE PAO DHAKA', 400, 80);
+
+      // Icon placeholder representation
+      ctx.font = '50px Outfit, sans-serif';
+      ctx.fillText('🏆', 400, 150);
+
+      // 3. Title Award Text
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = 'bold 28px Outfit, sans-serif';
+      ctx.fillText('CERTIFICATE OF GOOD SAMARITAN', 400, 220);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 12px Outfit, sans-serif';
+      ctx.fillText('CIVIC REPUTATION HONORS', 400, 245);
+
+      // 4. Recipient details
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '16px Outfit, sans-serif';
+      ctx.fillText('This certificate is proudly presented to', 400, 300);
+
+      ctx.fillStyle = '#34d399'; // emerald-400
+      ctx.font = 'black 36px Outfit, sans-serif';
+      ctx.fillText(user.name, 400, 360);
+
+      // Narrative Details
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '13px Outfit, sans-serif';
+      ctx.fillText('For demonstrating exceptional community helpfulness, assisting neighbors in', 400, 410);
+      ctx.fillText('retrieving lost belongings, and securing verified reputation standings.', 400, 430);
+
+      // 5. Karma points display seal
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.beginPath();
+      ctx.roundRect(280, 470, 240, 44, 22);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.2)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = 'bold 15px Outfit, sans-serif';
+      ctx.fillText(`Verified: ${user.karma} Karma Points`, 400, 497);
+
+      // 6. Signatures metadata
+      ctx.fillStyle = '#475569';
+      ctx.font = 'bold 10px Outfit, sans-serif';
+      ctx.fillText(`Dhaka Helpdesk Desk • ${new Date().toLocaleDateString()}`, 400, 545);
+
+      // Trigger actual download save
+      const dataUrl = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.download = `KhujePao_ReputationAward_${user.name.replace(/\s+/g, '_')}.png`;
+      link.href = dataUrl;
+      link.click();
+      
+      showToast('Karma Certificate saved successfully!');
+      closeCertificateModal();
+    }
+
+
+    // 6.2 Dhaka Leaderboard Sub-View (#leaderboard)
+    function renderLeaderboard() {
+      const root = document.getElementById('app-content');
+      const users = getDB('users') || [];
+      const sortedUsers = [...users].sort((a, b) => b.karma - a.karma);
+
+      root.innerHTML = `
+        <div class="px-5 py-6">
+          <div class="flex items-center gap-3 mb-6">
+            <button onclick="window.location.hash='#profile'" class="text-slate-700 hover:text-slate-900 transition">
+              <i class="fa-solid fa-arrow-left text-lg"></i>
+            </button>
+            <h1 class="text-xl font-bold text-slate-800">Dhaka Leaderboard</h1>
+          </div>
+
+          <p class="text-xs text-gray-500 mb-6 leading-relaxed">Top Good Samaritans ranked by their verified helpfulness karma points. Return items to climb the board!</p>
+
+          <div class="flex flex-col gap-3">
+            ${sortedUsers.map((user, idx) => {
+              let rankStyle = '';
+              let badge = '';
+              if (idx === 0) {
+                rankStyle = 'border-amber-400 bg-amber-50/20';
+                badge = '🥇';
+              } else if (idx === 1) {
+                rankStyle = 'border-slate-300 bg-slate-50/25';
+                badge = '🥈';
+              } else if (idx === 2) {
+                rankStyle = 'border-amber-700/40 bg-amber-50/10';
+                badge = '🥉';
+              } else {
+                rankStyle = 'border-slate-100 bg-white';
+                badge = `<span class="font-bold text-slate-400">${idx + 1}</span>`;
+              }
+
+              return `
+                <div class="p-4 border rounded-2xl flex items-center justify-between gap-4 transition shadow-sm ${rankStyle}">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 flex items-center justify-center text-sm shrink-0">
+                      ${badge}
+                    </div>
+                    <img src="${user.avatar || 'https://picsum.photos/100'}" class="w-10 h-10 rounded-xl object-cover border" />
+                    <div class="text-xs">
+                      <h4 class="font-bold text-slate-800">${user.name}</h4>
+                      <p class="text-[9px] text-gray-400 font-semibold uppercase tracking-wider">${user.area}</p>
+                    </div>
+                  </div>
+
+                  <div class="text-right">
+                    <span class="text-[11px] font-extrabold text-emerald-600">${user.karma} KP</span>
+                    <span class="text-[8px] text-gray-400 block font-medium">Karma Level</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+
+    // 7. Notifications View (#notifications)
+    function renderNotifications() {
+      const root = document.getElementById('app-content');
+      const user = getCurrentUser();
+      const allNotifs = getDB('notifications') || [];
+      const userNotifs = allNotifs.filter(n => n.userId === user.id).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+      root.innerHTML = `
+        <div class="px-5 py-6">
+          <div class="flex justify-between items-center mb-6">
+            <h1 class="text-xl font-bold text-slate-800">Alert Center</h1>
+            <button onclick="markAllNotificationsRead()" class="text-emerald-600 hover:text-emerald-700 text-xs font-bold">
+              Mark all read
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            ${userNotifs.length === 0 ? `
+              <div class="py-20 text-center flex flex-col items-center justify-center">
+                <span class="text-5xl mb-4">🔔</span>
+                <h3 class="text-sm font-bold text-slate-700">Inbox empty</h3>
+                <p class="text-xs text-gray-400 mt-1 max-w-xs px-8">We will notify you here when match requests or verification checks progress.</p>
+              </div>
+            ` : userNotifs.map(notif => {
+              const bg = notif.read ? 'bg-white border-slate-100 text-slate-600' : 'bg-emerald-50/40 border-emerald-100 text-slate-800';
+              const dot = notif.read ? '' : '<span class="w-2.5 h-2.5 bg-emerald-500 rounded-full shrink-0"></span>';
+
+              return `
+                <div onclick="clickNotification('${notif.id}', '${notif.link}')" class="p-4 border rounded-2xl cursor-pointer hover:shadow-sm transition-all flex justify-between items-center gap-4 ${bg}">
+                  <div class="flex-1 text-xs">
+                    <p class="font-bold leading-normal">${notif.text}</p>
+                    <span class="text-[9px] text-gray-400 mt-1 block font-medium">${timeAgo(notif.timestamp)}</span>
+                  </div>
+                  ${dot}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function clickNotification(notifId, link) {
+      const notifs = getDB('notifications') || [];
+      const idx = notifs.findIndex(n => n.id === notifId);
+      if (idx !== -1) {
+        notifs[idx].read = true;
+        saveDB('notifications', notifs);
+      }
+      window.location.hash = link;
+    }
+
+    function markAllNotificationsRead() {
+      const user = getCurrentUser();
+      const notifs = getDB('notifications') || [];
+      
+      let updated = false;
+      notifs.forEach((n, idx) => {
+        if (n.userId === user.id && !n.read) {
+          notifs[idx].read = true;
+          updated = true;
+        }
+      });
+
+      if (updated) {
+        saveDB('notifications', notifs);
+        showToast('All notifications marked as read.');
+        renderNotifications();
+      }
+    }
+
+    // --- Global Initial Load / Event Bindings ---
+    window.addEventListener('hashchange', router);
+    window.addEventListener('load', router);
+  </script>
+</body>
+</html>
