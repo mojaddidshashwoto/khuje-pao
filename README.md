@@ -39,8 +39,8 @@ npm install
 Create `.env.local` in the project root:
 
 ```env
-NEXT_PUBLIC_SUPABASE_URL=https://your-supabase-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+NEXT_PUBLIC_SUPABASE_URL=https://rohjxwehtxtgeuekpduz.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJvaGp4d2VodHh0Z2V1ZWtwZHV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzNDY5NzIsImV4cCI6MjEwMDkyMjk3Mn0.bw3CDkYF57yYejuiQYSA1vSwkCXNys4a8jd01Cv34sk
 NEXT_PUBLIC_DEV_OTP_MODE=true
 ```
 
